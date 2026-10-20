@@ -206,10 +206,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
+                      <label htmlFor="contact-industry" className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
                         {isAr ? 'القطاع الرئيسي *' : 'Industry Sector *'}
                       </label>
                       <select
+                        id="contact-industry"
+                        name="industry"
                         value={formData.industry}
                         onChange={(e) => handleChange('industry', e.target.value)}
                         className="w-full bg-[#0a1220] border border-cyan-500/20 focus:border-[#00d2ff] rounded-xl py-3 px-4 text-sm text-white focus:outline-none cursor-pointer"
@@ -227,10 +229,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
+                      <label htmlFor="contact-country" className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
                         {isAr ? 'الدولة / النطاق المستهدف' : 'Country / Primary Market'}
                       </label>
                       <select
+                        id="contact-country"
+                        name="country"
                         value={formData.country}
                         onChange={(e) => handleChange('country', e.target.value)}
                         className="w-full bg-[#0a1220] border border-cyan-500/20 focus:border-[#00d2ff] rounded-xl py-3 px-4 text-sm text-white focus:outline-none cursor-pointer"
@@ -245,10 +249,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
+                      <label htmlFor="contact-teamsize" className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
                         {isAr ? 'حجم فريق العمل الإجمالي' : 'Total Company Size'}
                       </label>
                       <select
+                        id="contact-teamsize"
+                        name="teamSize"
                         value={formData.teamSize}
                         onChange={(e) => handleChange('teamSize', e.target.value)}
                         className="w-full bg-[#0a1220] border border-cyan-500/20 focus:border-[#00d2ff] rounded-xl py-3 px-4 text-sm text-white focus:outline-none cursor-pointer"

@@ -172,6 +172,7 @@ export const UseCasesPage: React.FC<UseCasesPageProps> = ({
                 {isAr ? 'ترتيب حسب:' : 'Sort by:'}
               </span>
               <select
+                aria-label={isAr ? 'ترتيب حالات الاستخدام' : 'Sort use cases'}
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
                 className="w-full bg-[#0a1220] border border-cyan-500/20 focus:border-[#00d2ff] rounded-xl py-2.5 px-3 text-xs text-white focus:outline-none cursor-pointer"

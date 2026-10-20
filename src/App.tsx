@@ -12,11 +12,12 @@ import { ThemeMode, getStoredTheme, applyTheme } from './utils/theme';
 import { LogoVariantType } from './components/VeloxLogo';
 
 // ---------------------------------------------------------------------------
-// Code splitting: each page and the heavy floating widgets load on demand so
-// the initial bundle stays small (mobile performance). Named exports are
-// mapped to the default-export shape React.lazy expects.
+// Code splitting: secondary routes load on demand. HomePage is imported
+// eagerly because it is the default route and contains the LCP element —
+// lazy-loading it would add a round trip before first paint (FCP/LCP).
 // ---------------------------------------------------------------------------
-const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+import { HomePage } from './pages/HomePage';
+
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
 const UseCasesPage = lazy(() => import('./pages/UseCasesPage').then((m) => ({ default: m.UseCasesPage })));
 const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));

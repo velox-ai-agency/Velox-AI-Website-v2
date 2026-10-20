@@ -163,12 +163,14 @@ export const AiAuditSection: React.FC<AiAuditSectionProps> = ({ language, onBook
                 
                 {/* Company Name */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-mono">
+                  <label htmlFor="audit-company" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-mono">
                     {isAr ? 'اسم الشركة أو المؤسسة *' : 'Company or Organization Name *'}
                   </label>
                   <div className="relative">
                     <Building2 className={`absolute top-3.5 ${isAr ? 'right-4' : 'left-4'} w-4 h-4 text-slate-500`} />
                     <input
+                      id="audit-company"
+                      name="company"
                       type="text"
                       required
                       value={companyName}
@@ -181,10 +183,12 @@ export const AiAuditSection: React.FC<AiAuditSectionProps> = ({ language, onBook
 
                 {/* Industry Selection */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-mono">
+                  <label htmlFor="audit-industry" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-mono">
                     {isAr ? 'القطاع الرئيسي *' : 'Primary Industry Sector *'}
                   </label>
                   <select
+                    id="audit-industry"
+                    name="industry"
                     required
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
@@ -205,10 +209,12 @@ export const AiAuditSection: React.FC<AiAuditSectionProps> = ({ language, onBook
 
               {/* Current Bottleneck */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-mono">
+                <label htmlFor="audit-bottleneck" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-mono">
                   {isAr ? 'العملية اليدوية أو العائق التشغيلي الأبرز *' : 'Primary Manual Bottleneck *'}
                 </label>
                 <textarea
+                  id="audit-bottleneck"
+                  name="bottleneck"
                   required
                   rows={3}
                   value={bottleneck}
