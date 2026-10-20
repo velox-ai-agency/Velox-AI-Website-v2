@@ -3,26 +3,43 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
-import { VeloxChatbot } from './components/VeloxChatbot';
-import { HomePage } from './pages/HomePage';
-import { ServicesPage } from './pages/ServicesPage';
-import { UseCasesPage } from './pages/UseCasesPage';
-import { BlogPage } from './pages/BlogPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
 import { Language } from './data/translations';
 import { parseHashParams, setHashParams } from './utils/seo';
 import { ThemeMode, getStoredTheme, applyTheme } from './utils/theme';
 import { LogoVariantType } from './components/VeloxLogo';
 
+// ---------------------------------------------------------------------------
+// Code splitting: each page and the heavy floating widgets load on demand so
+// the initial bundle stays small (mobile performance). Named exports are
+// mapped to the default-export shape React.lazy expects.
+// ---------------------------------------------------------------------------
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
+const UseCasesPage = lazy(() => import('./pages/UseCasesPage').then((m) => ({ default: m.UseCasesPage })));
+const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+
+// Deferred widgets — not needed for first paint.
+const WhatsAppFloatingButton = lazy(() =>
+  import('./components/WhatsAppFloatingButton').then((m) => ({ default: m.WhatsAppFloatingButton }))
+);
+const VeloxChatbot = lazy(() =>
+  import('./components/VeloxChatbot').then((m) => ({ default: m.VeloxChatbot }))
+);
+
+/** Minimal, non-jarring placeholder while a route chunk loads. */
+function RouteFallback() {
+  return <div className="min-h-[60vh]" aria-hidden="true" />;
+}
+
 export default function App() {
   // 1. Theme State: locked to 'cyan' (Velox Cyber Azure Theme)
   const [theme] = useState<ThemeMode>('cyan');
-  
+
   // 2. Logo Presentation Variant: locked to user-provided original asset
   const [logoVariant] = useState<LogoVariantType>('original-asset');
 
@@ -64,7 +81,7 @@ export default function App() {
     }
   }, [language]);
 
-  // 4. Routing State based on URL Hash
+  // 4. Routing State (path-based, SEO-friendly)
   const [activePage, setActivePage] = useState<string>('home');
   const [routeParams, setRouteParams] = useState<Record<string, string>>({});
   const [auditPrefill, setAuditPrefill] = useState<any>(null);
@@ -98,7 +115,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--theme-bg-main)] text-[var(--theme-text-body)] transition-colors duration-300 relative selection:bg-[#00d2ff]/30 selection:text-white">
-      
+
       {/* Global Top Navbar */}
       <Navbar
         language={language}
@@ -110,61 +127,63 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-grow">
-        {activePage === 'home' && (
-          <HomePage
-            language={language}
-            onNavigate={(page) => navigateTo(page)}
-            onRequestAudit={handleRequestAudit}
-          />
-        )}
+        <Suspense fallback={<RouteFallback />}>
+          {activePage === 'home' && (
+            <HomePage
+              language={language}
+              onNavigate={(page) => navigateTo(page)}
+              onRequestAudit={handleRequestAudit}
+            />
+          )}
 
-        {activePage === 'services' && (
-          <ServicesPage
-            language={language}
-            initialServiceSlug={routeParams.service}
-            onRequestAudit={handleRequestAudit}
-          />
-        )}
+          {activePage === 'services' && (
+            <ServicesPage
+              language={language}
+              initialServiceSlug={routeParams.service}
+              onRequestAudit={handleRequestAudit}
+            />
+          )}
 
-        {activePage === 'usecases' && (
-          <UseCasesPage
-            language={language}
-            initialCaseId={routeParams.case}
-            onRequestAudit={handleRequestAudit}
-          />
-        )}
+          {activePage === 'usecases' && (
+            <UseCasesPage
+              language={language}
+              initialCaseId={routeParams.case}
+              onRequestAudit={handleRequestAudit}
+            />
+          )}
 
-        {activePage === 'blog' && (
-          <BlogPage
-            language={language}
-            initialPostId={routeParams.id}
-            onRequestAudit={handleRequestAudit}
-          />
-        )}
+          {activePage === 'blog' && (
+            <BlogPage
+              language={language}
+              initialPostId={routeParams.id}
+              onRequestAudit={handleRequestAudit}
+            />
+          )}
 
-        {activePage === 'about' && (
-          <AboutPage
-            language={language}
-            onRequestAudit={handleRequestAudit}
-          />
-        )}
+          {activePage === 'about' && (
+            <AboutPage
+              language={language}
+              onRequestAudit={handleRequestAudit}
+            />
+          )}
 
-        {activePage === 'contact' && (
-          <ContactPage
-            language={language}
-            prefillData={auditPrefill}
-          />
-        )}
+          {activePage === 'contact' && (
+            <ContactPage
+              language={language}
+              prefillData={auditPrefill}
+            />
+          )}
+        </Suspense>
       </main>
 
-      {/* Floating WhatsApp Action Hub */}
-      <WhatsAppFloatingButton language={language} />
-
-      {/* Velox Gemini AI Chatbot with User-Provided Logo */}
-      <VeloxChatbot
-        language={language}
-        onRequestAudit={() => handleRequestAudit()}
-      />
+      {/* Deferred floating widgets — loaded after first paint */}
+      <Suspense fallback={null}>
+        <WhatsAppFloatingButton language={language} />
+        <VeloxChatbot
+          language={language}
+          onRequestAudit={() => handleRequestAudit()}
+        />
+      </Suspense>
 
       {/* Global Luxury Footer */}
       <Footer
