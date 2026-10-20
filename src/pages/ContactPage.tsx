@@ -192,10 +192,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
                 <div className="space-y-6 animate-in fade-in duration-200">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
+                      <label htmlFor="contact-company" className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
                         {isAr ? 'اسم الشركة أو المؤسسة *' : 'Company Name *'}
                       </label>
                       <input
+                        id="contact-company"
+                        name="companyName"
                         type="text"
                         required
                         value={formData.companyName}
@@ -273,10 +275,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
               {currentStep === 2 && (
                 <div className="space-y-6 animate-in fade-in duration-200">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
+                    <label htmlFor="contact-bottleneck" className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
                       {isAr ? 'صف العملية اليدوية أو العائق التشغيلي الأبرز *' : 'Describe the primary manual operational bottleneck *'}
                     </label>
                     <textarea
+                      id="contact-bottleneck"
+                      name="bottleneck"
                       required
                       rows={4}
                       value={formData.bottleneck}
@@ -287,10 +291,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
+                    <label htmlFor="contact-metric" className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
                       {isAr ? 'المعيار أو الهدف الرئيسي المطلوب تحقيقه' : 'Primary Target Metric (KPI)'}
                     </label>
                     <input
+                      id="contact-metric"
+                      name="targetMetric"
                       type="text"
                       value={formData.targetMetric}
                       onChange={(e) => handleChange('targetMetric', e.target.value)}
@@ -305,10 +311,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
               {currentStep === 3 && (
                 <div className="space-y-6 animate-in fade-in duration-200">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
+                    <label htmlFor="contact-tech" className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
                       {isAr ? 'الأنظمة والبرمجيات المستخدمة حالياً (ERP, CRM)' : 'Current Software Stack (ERP, CRM, Databases)'}
                     </label>
                     <input
+                      id="contact-tech"
+                      name="currentTechStack"
                       type="text"
                       value={formData.currentTechStack}
                       onChange={(e) => handleChange('currentTechStack', e.target.value)}
@@ -318,10 +326,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
+                    <label id="contact-timeline-label" className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
                       {isAr ? 'الجدول الزمني المستهدف للنشر والتشغيل' : 'Target Go-Live Timeline'}
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div role="group" aria-labelledby="contact-timeline-label" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {['30-45 Days (Recommended)', 'Within 60 Days', 'Immediate Pilot (14 Days)'].map((opt, i) => (
                         <button
                           key={i}
@@ -346,10 +354,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
                 <div className="space-y-6 animate-in fade-in duration-200">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
+                      <label htmlFor="contact-fullname" className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
                         {isAr ? 'الاسم الكامل *' : 'Full Name *'}
                       </label>
                       <input
+                        id="contact-fullname"
+                        name="fullName"
                         type="text"
                         required
                         value={formData.fullName}
@@ -360,10 +370,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
+                      <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
                         {isAr ? 'البريد الإلكتروني للعمل *' : 'Work Email *'}
                       </label>
                       <input
+                        id="contact-email"
+                        name="email"
                         type="email"
                         required
                         value={formData.email}
@@ -375,10 +387,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
+                    <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2">
                       {isAr ? 'رقم الهاتف / الواتساب المباشر *' : 'Direct Phone / WhatsApp *'}
                     </label>
                     <input
+                      id="contact-phone"
+                      name="phone"
                       type="tel"
                       required
                       value={formData.phone}
