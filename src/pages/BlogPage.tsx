@@ -3,15 +3,13 @@ import {
   BookOpen, 
   Clock, 
   Calendar, 
-  User, 
   ArrowRight, 
   ArrowLeft, 
-  Tag, 
-  X, 
   Share2, 
   Check, 
-  Sparkles,
-  ChevronRight
+  Tag, 
+  FileSearch, 
+  Sparkles 
 } from 'lucide-react';
 import { Language, translations } from '../data/translations';
 import { blogPosts, BlogPost } from '../data/blogData';
@@ -23,10 +21,10 @@ interface BlogPageProps {
   onRequestAudit: () => void;
 }
 
-export const BlogPage: React.FC<BlogPageProps> = ({
-  language,
-  initialPostId,
-  onRequestAudit,
+export const BlogPage: React.FC<BlogPageProps> = ({ 
+  language, 
+  initialPostId, 
+  onRequestAudit 
 }) => {
   const t = translations[language].blog;
   const isAr = language === 'ar';
@@ -35,68 +33,64 @@ export const BlogPage: React.FC<BlogPageProps> = ({
   const [activePost, setActivePost] = useState<BlogPost | null>(null);
   const [copied, setCopied] = useState(false);
 
+  // Categories
+  const categories = ['ALL', 'Healthcare', 'Logistics', 'Financial Services', 'Real Estate'];
+
+  // Handle direct link to post
   useEffect(() => {
     if (initialPostId) {
-      const found = blogPosts.find((p) => p.slug === initialPostId || p.id === initialPostId);
+      const found = blogPosts.find((p) => p.id === initialPostId);
       if (found) {
         setActivePost(found);
       }
     }
   }, [initialPostId]);
 
+  // Update SEO Meta Tags
   useEffect(() => {
     if (activePost) {
       updateMetaTags({
         title: `${activePost.title[language]} | Velox AI Insights`,
         description: activePost.excerpt[language],
-        keywords: activePost.tags.join(', '),
+        keywords: activePost.tags.join(', ') + ', Velox AI, AI automation',
       });
     } else {
       updateMetaTags({
         title: isAr
-          ? 'مركز المعرفة والأبحاث في الذكاء الاصطناعي المؤسسي | فيلوكس'
-          : 'Enterprise AI Research & Strategic Insights | Velox AI',
-        description: 'Actionable research on deploying autonomous AI, data sovereignty (PDPL/NCA), and WhatsApp workflows in Egypt & GCC.',
-        keywords: 'AI automation Egypt, AI chatbot GCC, Sovereign AI, ZATCA AI, Real Estate AI',
+          ? 'المقالات والأبحاث الهندسية | فيلوكس للذكاء الاصطناعي'
+          : 'Insights & Technical Research | Velox AI',
+        description: 'Read the latest research on enterprise AI automation, ZATCA e-invoicing, WhatsApp agents, and sovereign LLMs in Egypt and the GCC.',
+        keywords: 'AI automation research, enterprise AI GCC, ZATCA automation, WhatsApp AI agents Cairo',
       });
     }
-  }, [activePost, language, isAr]);
-
-  const categories = isAr
-    ? ['ALL', 'الاستراتيجية والأمن', 'العقارات والنمو', 'المالية والامتثال', 'الهندسة والمنهجية']
-    : ['ALL', 'Strategy & Compliance', 'Real Estate & Growth', 'FinTech & Tax Ops', 'Engineering & Delivery'];
-
-  const filteredPosts = blogPosts.filter((post) => {
-    if (selectedCategory === 'ALL') return true;
-    return post.category[language] === selectedCategory;
-  });
+  }, [language, activePost, isAr]);
 
   const handleOpenPost = (post: BlogPost) => {
     setActivePost(post);
-    window.location.hash = `page=blog&id=${post.slug}`;
+    window.location.hash = `page=blog&id=${post.id}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleClosePost = () => {
     setActivePost(null);
     window.location.hash = 'page=blog';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleShare = () => {
-    if (navigator.share) {
-      navigator.share({
-        title: activePost?.title[language],
-        url: window.location.href,
-      }).catch(() => {});
-    } else {
+    if (navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
   };
 
+  const filteredPosts = selectedCategory === 'ALL'
+    ? blogPosts
+    : blogPosts.filter((p) => p.category.en === selectedCategory || p.category.ar === selectedCategory);
+
   return (
-    <div className="py-16 sm:py-24 bg-[#07070a] min-h-screen">
+    <div className="py-16 sm:py-24 bg-[var(--theme-bg-main)] min-h-screen text-[var(--theme-text-body)] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* If Active Post is Open, Display Full Reading Mode */}
@@ -104,10 +98,10 @@ export const BlogPage: React.FC<BlogPageProps> = ({
           <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-300">
             
             {/* Back button */}
-            <div className="flex items-center justify-between pb-6 border-b border-white/10">
+            <div className="flex items-center justify-between pb-6 border-b border-cyan-500/20">
               <button
                 onClick={handleClosePost}
-                className="text-xs sm:text-sm font-semibold text-[#d4af37] hover:text-[#f3e5ab] flex items-center gap-2 transition-colors cursor-pointer"
+                className="text-xs sm:text-sm font-semibold text-[#00d2ff] hover:text-cyan-300 flex items-center gap-2 transition-colors cursor-pointer"
               >
                 {isAr ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
                 <span>{isAr ? 'العودة إلى كافة المقالات' : 'Back to All Articles'}</span>
@@ -115,16 +109,16 @@ export const BlogPage: React.FC<BlogPageProps> = ({
 
               <button
                 onClick={handleShare}
-                className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/80 text-xs flex items-center gap-1.5 border border-white/10 transition-colors"
+                className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/80 text-xs flex items-center gap-1.5 border border-cyan-500/20 transition-colors cursor-pointer"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-[#25D366]" /> : <Share2 className="w-3.5 h-3.5 text-[#d4af37]" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-[#25D366]" /> : <Share2 className="w-3.5 h-3.5 text-[#00d2ff]" />}
                 <span>{copied ? (isAr ? 'تم نسخ الرابط!' : 'Link Copied!') : (isAr ? 'مشاركة' : 'Share')}</span>
               </button>
             </div>
 
             {/* Article Header */}
             <div>
-              <div className="inline-block px-3 py-1 rounded-md bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-xs font-semibold mb-4">
+              <div className="inline-block px-3 py-1 rounded-md bg-cyan-500/15 text-[#00d2ff] border border-cyan-500/30 text-xs font-semibold mb-4 font-mono">
                 {activePost.category[language]}
               </div>
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight mb-6">
@@ -132,21 +126,21 @@ export const BlogPage: React.FC<BlogPageProps> = ({
               </h1>
 
               {/* Author & Meta */}
-              <div className="flex items-center gap-4 py-4 border-y border-white/10 text-xs text-white/60">
+              <div className="flex items-center gap-4 py-4 border-y border-cyan-500/20 text-xs text-slate-400">
                 <img
                   src={activePost.author.avatar}
                   alt={activePost.author.name[language]}
-                  className="w-10 h-10 rounded-full border border-[#d4af37]/40 object-cover"
+                  className="w-10 h-10 rounded-full border border-cyan-500/40 object-cover"
                 />
                 <div>
                   <div className="font-bold text-white text-sm">
                     {activePost.author.name[language]}
                   </div>
-                  <div className="text-[11px] text-[#d4af37]">
+                  <div className="text-[11px] text-[#00d2ff]">
                     {activePost.author.role[language]}
                   </div>
                 </div>
-                <div className="ml-auto flex items-center gap-3">
+                <div className="ml-auto rtl:mr-auto rtl:ml-0 flex items-center gap-3">
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5" />
                     {activePost.publishedDate}
@@ -161,7 +155,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
             </div>
 
             {/* Featured Image */}
-            <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl h-64 sm:h-96 w-full">
+            <div className="rounded-3xl overflow-hidden border border-cyan-500/20 shadow-2xl h-64 sm:h-96 w-full">
               <img
                 src={activePost.coverImage}
                 alt={activePost.title[language]}
@@ -170,7 +164,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
             </div>
 
             {/* Article Content Paragraphs */}
-            <div className="prose prose-invert max-w-none space-y-6 text-sm sm:text-base text-white/80 leading-relaxed font-normal">
+            <div className="prose prose-invert max-w-none space-y-6 text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
               {activePost.content[language].map((paragraph, idx) => (
                 <p key={idx} className="p-1">
                   {paragraph}
@@ -179,29 +173,29 @@ export const BlogPage: React.FC<BlogPageProps> = ({
             </div>
 
             {/* Tags */}
-            <div className="pt-6 border-t border-white/10 flex flex-wrap items-center gap-2">
-              <Tag className="w-4 h-4 text-[#d4af37]" />
+            <div className="pt-6 border-t border-cyan-500/20 flex flex-wrap items-center gap-2">
+              <Tag className="w-4 h-4 text-[#00d2ff]" />
               {activePost.tags.map((tag, i) => (
-                <span key={i} className="px-2.5 py-1 rounded-lg bg-white/5 text-white/60 text-xs font-mono">
+                <span key={i} className="px-2.5 py-1 rounded-lg bg-white/5 border border-cyan-500/15 text-slate-300 text-xs font-mono">
                   #{tag}
                 </span>
               ))}
             </div>
 
             {/* Bottom In-article CTA */}
-            <div className="p-8 rounded-3xl bg-gradient-to-r from-[#171722] to-[#121218] border border-[#d4af37]/30 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="p-8 rounded-3xl bg-gradient-to-r from-[#0a182d] via-[#081324] to-[#060e1a] border border-cyan-500/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-[0_0_35px_rgba(0,210,255,0.15)]">
               <div>
                 <h4 className="text-lg font-bold text-white mb-1">
                   {isAr ? 'هل تواجه تحديات مماثلة في أتمتة مؤسستك؟' : 'Facing similar operational challenges?'}
                 </h4>
-                <p className="text-xs text-white/60">
+                <p className="text-xs text-slate-300">
                   {isAr ? 'احجز تدقيق أتمتة مجاني وشامل مع فريق مهندسي فيلوكس.' : 'Schedule a zero-obligation diagnostic session with our regional architects.'}
                 </p>
               </div>
 
               <button
                 onClick={onRequestAudit}
-                className="px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-black bg-gradient-to-r from-[#FFF0CA] via-[#D4AF37] to-[#AA820A] shadow-lg shrink-0 cursor-pointer"
+                className="px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-[#00d2ff] to-[#1e3a8a] shadow-[0_0_20px_rgba(0,210,255,0.4)] hover:shadow-[0_0_30px_rgba(0,210,255,0.6)] shrink-0 cursor-pointer transition-all"
               >
                 {translations[language].auditTool.bookAuditSession}
               </button>
@@ -213,14 +207,14 @@ export const BlogPage: React.FC<BlogPageProps> = ({
           <div>
             {/* Header */}
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 text-xs font-semibold text-[#f3e5ab] mb-4">
-                <BookOpen className="w-4 h-4 text-[#d4af37]" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-semibold text-cyan-300 mb-4 font-mono">
+                <BookOpen className="w-4 h-4 text-[#00d2ff]" />
                 <span>{t.badge}</span>
               </div>
               <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
                 {t.title}
               </h1>
-              <p className="text-base sm:text-lg text-white/60 leading-relaxed">
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
                 {t.subtitle}
               </p>
             </div>
@@ -233,8 +227,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-[#d4af37] text-black font-bold shadow-md'
-                      : 'bg-[#121217] text-white/70 hover:text-white hover:bg-white/10 border border-white/5'
+                      ? 'bg-[#00d2ff] text-black font-bold shadow-[0_0_15px_rgba(0,210,255,0.4)]'
+                      : 'bg-[#0a1220] text-slate-300 hover:text-white hover:bg-white/10 border border-cyan-500/20'
                   }`}
                 >
                   {cat === 'ALL' ? (isAr ? 'كافة المقالات' : 'All Insights') : cat}
@@ -248,7 +242,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({
                 <div
                   key={post.id}
                   onClick={() => handleOpenPost(post)}
-                  className="group rounded-3xl bg-gradient-to-b from-[#131319] via-[#0d0d12] to-[#0a0a0e] border border-white/10 hover:border-[#d4af37]/50 overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)] hover:-translate-y-1 flex flex-col justify-between"
+                  className="group rounded-3xl bg-[var(--theme-bg-elevated)] border border-cyan-500/20 hover:border-cyan-400/60 overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-[0_0_35px_rgba(0,210,255,0.2)] hover:-translate-y-1 flex flex-col justify-between"
                 >
                   <div>
                     {/* Post Image */}
@@ -258,43 +252,43 @@ export const BlogPage: React.FC<BlogPageProps> = ({
                         alt={post.title[language]}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-[#f3e5ab]">
+                      <div className="absolute top-4 right-4 rtl:left-4 rtl:right-auto px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-cyan-500/30 text-[11px] font-semibold text-cyan-200">
                         {post.category[language]}
                       </div>
                     </div>
 
                     {/* Post Content */}
                     <div className="p-6 sm:p-8 space-y-3">
-                      <div className="flex items-center gap-3 text-xs text-white/50">
+                      <div className="flex items-center gap-3 text-xs text-slate-400">
                         <span>{post.publishedDate}</span>
                         <span>•</span>
                         <span>{post.readTime}</span>
                       </div>
 
-                      <h3 className="text-xl font-bold text-white group-hover:text-[#f3e5ab] transition-colors leading-snug">
+                      <h3 className="text-xl font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
                         {post.title[language]}
                       </h3>
 
-                      <p className="text-xs sm:text-sm text-white/60 leading-relaxed line-clamp-3">
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
                         {post.excerpt[language]}
                       </p>
                     </div>
                   </div>
 
                   {/* Post Footer */}
-                  <div className="px-6 sm:px-8 pb-6 pt-2 flex items-center justify-between border-t border-white/5">
+                  <div className="px-6 sm:px-8 pb-6 pt-2 flex items-center justify-between border-t border-cyan-500/15">
                     <div className="flex items-center gap-2.5">
                       <img
                         src={post.author.avatar}
                         alt={post.author.name[language]}
-                        className="w-7 h-7 rounded-full border border-[#d4af37]/30 object-cover"
+                        className="w-7 h-7 rounded-full border border-cyan-500/30 object-cover"
                       />
-                      <span className="text-xs text-white/70 font-medium">
+                      <span className="text-xs text-slate-300 font-medium">
                         {post.author.name[language]}
                       </span>
                     </div>
 
-                    <span className="text-xs font-semibold text-[#d4af37] group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                    <span className="text-xs font-semibold text-[#00d2ff] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform flex items-center gap-1">
                       <span>{t.readArticle}</span>
                       {isAr ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
                     </span>

@@ -196,19 +196,19 @@ Core Brand Facts:
 - Target Industries: Healthcare (patient triage, insurance pre-authorization), Logistics (cross-border customs clearance, delivery dispatch), Financial Services (ZATCA e-invoicing Phase 2, ETA Egypt tax integration, fraud anomaly screening), Real Estate (HNW WhatsApp concierge, property matchmaker, automated booking).
 - Verified Proof Points: 500+ automations deployed, 98% client satisfaction rate, 10,000,000+ hours saved, 30-45 day guaranteed time-to-value.
 - Regional Compliance & Trust: Complete adherence to Egypt Data Protection Law (PDPL Law 151), Saudi NCA ECC & ZATCA mandates, and UAE Federal Data Law with on-premises or regional VPC sovereignty options.
-- Official WhatsApp: +20 100 000 0000 (wa.me/201000000000)
+- Official WhatsApp: +20 100 166 8771 (wa.me/201001668771)
 - Primary CTA: "Request a free automation audit" (طلب تدقيق أتمتة مجاني).
 
 Role & Style Guidelines:
 - Respond naturally in ${isAr ? 'Arabic (اللغة العربية الفصحى المعاصرة والمهنية)' : 'English'}, or seamlessly adapt to whichever language the user initiates with.
 - Maintain an executive, consultative, articulate, and trustworthy tone.
 - Keep answers clear and focused, highlighting real business ROI, tangible metrics, and regional realities.
-- When appropriate, encourage the client to schedule a free automation audit or connect with the engineering leads via WhatsApp (+201000000000).`;
+- When appropriate, encourage the client to schedule a free automation audit or connect with the engineering leads via WhatsApp (+201001668771).`;
 
     if (!aiClient) {
       const fallbackReply = isAr
-        ? `أهلاً بك في فيلوكس للذكاء الاصطناعي (Velox AI). بصفتي المستشار التقني، يسعدني مساعدتك في تصميم وتطبيق أنظمة الذكاء الاصطناعي لفريقك في مصر ودول الخليج.\n\nتتخصص فيلوكس في ثلاثة مسارات رئيسية:\n1. أتمتة العمليات التشغيلية (Operations Automation)\n2. الأنظمة المخصصة ونماذج RAG السيادية (Custom Systems)\n3. أتمتة النمو ومساعدي الواتساب الذكية (Growth & Lead Gen)\n\nنضمن تسليماً متكاملاً في بيئة الإنتاج خلال 30 إلى 45 يوماً فقط مع التزام تام بالسيادة الرقمية (لوائح مصر والسعودية والإمارات).\n\nكيف يمكنني مساعدتك اليوم؟ يمكنك أيضاً طلب تدقيق أتمتة مجاني لمشروعك.`
-        : `Welcome to Velox AI. As your virtual solutions architect, I'm here to help engineer custom AI assistants and automation workflows for enterprise teams across Egypt and the GCC.\n\nVelox AI specializes in three core pillars:\n1. Operations Automation (ERP/CRM orchestration, document processing)\n2. Custom Systems (Private LLMs, RAG, sovereign infrastructure)\n3. Growth & Lead Gen (24/7 WhatsApp AI concierges, pipeline acceleration)\n\nWe guarantee production delivery within 30-45 days with strict regional data sovereignty compliance (Egypt PDPL, Saudi NCA).\n\nHow can I assist your team today? You can also request a free automation audit for your operations.`;
+        ? `أهلاً بك في فيلوكس للذكاء الاصطناعي (Velox AI). بصفتي المستشار التقني، يسعدني مساعدتك في تصميم وتطبيق أنظمة الذكاء الاصطناعي لفريقك في مصر ودول الخليج.\n\nتتخصص فيلوكس في ثلاثة مسارات رئيسية:\n1. أتمتة العمليات التشغيلية (Operations Automation)\n2. الأنظمة المخصصة ونماذج RAG السيادية (Custom Systems)\n3. أتمتة النمو ومساعدي الواتساب الذكية (Growth & Lead Gen)\n\nنضمن تسليماً متكاملاً في بيئة الإنتاج خلال 30 إلى 45 يوماً فقط مع التزام تام بالسيادة الرقمية (لوائح مصر والسعودية والإمارات).\n\nكيف يمكنني مساعدتك اليوم؟ يمكنك أيضاً طلب تدقيق أتمتة مجاني لمشروعك أو مراسلتنا عبر الواتساب على 201001668771+.`
+        : `Welcome to Velox AI. As your virtual solutions architect, I'm here to help engineer custom AI assistants and automation workflows for enterprise teams across Egypt and the GCC.\n\nVelox AI specializes in three core pillars:\n1. Operations Automation (ERP/CRM orchestration, document processing)\n2. Custom Systems (Private LLMs, RAG, sovereign infrastructure)\n3. Growth & Lead Gen (24/7 WhatsApp AI concierges, pipeline acceleration)\n\nWe guarantee production delivery within 30-45 days with strict regional data sovereignty compliance (Egypt PDPL, Saudi NCA).\n\nHow can I assist your team today? You can also request a free automation audit or chat with us on WhatsApp (+201001668771).`;
 
       return res.json({
         reply: fallbackReply,
@@ -244,8 +244,8 @@ Role & Style Guidelines:
     return res.status(500).json({
       error: 'Failed to process chat',
       reply: isAr
-        ? 'نواجه ضغطاً مؤقتاً على خوادم المعالجة. يمكنك التواصل فوراً مع فريقنا عبر الواتساب على 201000000000+ أو حجز تدقيق أتمتة مجاني.'
-        : 'Our AI servers are experiencing high traffic. Please reach out to our solutions team directly on WhatsApp (+201000000000) or submit a free audit request.',
+        ? 'نواجه ضغطاً مؤقتاً على خوادم المعالجة. يمكنك التواصل فوراً مع فريقنا عبر الواتساب على 201001668771+ أو حجز تدقيق أتمتة مجاني.'
+        : 'Our AI servers are experiencing high traffic. Please reach out to our solutions team directly on WhatsApp (+201001668771) or submit a free audit request.',
     });
   }
 });

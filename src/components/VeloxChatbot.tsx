@@ -151,8 +151,8 @@ export const VeloxChatbot: React.FC<VeloxChatbotProps> = ({
         id: `err_${Date.now()}`,
         role: 'model',
         content: isAr
-          ? 'عذراً، حدث انقطاع في الاتصال بالخادم. يمكنك التواصل فوراً مع فريق الدعم عبر الواتساب على 201000000000+ أو تجربة طلب تدقيق أتمتة مجاني.'
-          : 'Sorry, connection delay occurred. Please connect directly with our engineers via WhatsApp (+201000000000) or request a free automation audit.',
+          ? 'عذراً، حدث انقطاع في الاتصال بالخادم. يمكنك التواصل فوراً مع فريق الدعم عبر الواتساب على 201001668771+ أو تجربة طلب تدقيق أتمتة مجاني.'
+          : 'Sorry, connection delay occurred. Please connect directly with our engineers via WhatsApp (+201001668771) or request a free automation audit.',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       setMessages((prev) => [...prev, errorMsg]);
@@ -443,7 +443,7 @@ export const VeloxChatbot: React.FC<VeloxChatbotProps> = ({
                 <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-500 px-1 font-mono">
                   <span>Powered by Gemini 3.8</span>
                   <a
-                    href="https://wa.me/201000000000"
+                    href="https://wa.me/201001668771"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-cyan-400 hover:underline flex items-center gap-1"

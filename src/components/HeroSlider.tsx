@@ -67,7 +67,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
             </span>
             <span className="opacity-30">|</span>
             <span className="text-[11px] opacity-75 font-mono hidden sm:inline-block">
-              {isAr ? 'مصر ودول مجلس التعاون' : 'Egypt & GCC Hub'}
+              {isAr ? 'مصر ودول مجلس التعاون' : 'Egypt & GCC'}
             </span>
           </div>
         </div>

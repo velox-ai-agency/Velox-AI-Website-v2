@@ -238,7 +238,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             <a
-              href="https://wa.me/201000000000?text=Hello%20Velox%20AI,%20I%20would%20like%20to%20inquire%20about%20enterprise%20automation%20services."
+              href="https://wa.me/201001668771?text=Hello%20Velox%20AI,%20I%20would%20like%20to%20inquire%20about%20enterprise%20automation%20services."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3 px-4 rounded-xl font-medium text-sm text-white bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 flex items-center justify-center gap-2 text-center"

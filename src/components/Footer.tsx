@@ -18,7 +18,7 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigate,
   onRequestAudit,
   theme = 'cyan',
-  logoVariant = 'v2',
+  logoVariant = 'original-asset',
 }) => {
   const t = translations[language].footer;
   const nav = translations[language].nav;
@@ -66,10 +66,6 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
 
             <div className="p-3 rounded-xl bg-white/[0.02] border border-[var(--theme-border)] space-y-1.5 text-[11px]">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: currentTheme.accentHex }} />
-                <span>{t.regionalPresence}</span>
-              </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
                 <span>{isAr ? 'متوافق مع لوائح حماية البيانات المصرية وقوانين الأمن السيبراني بالخليج' : 'Compliant with Egypt PDPL & Saudi NCA Sovereignty'}</span>
@@ -194,19 +190,18 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <div className="space-y-2 opacity-80">
               <div>veloxai.work@gmail.com</div>
-              <div>+20 100 000 0000 (Egypt HQ)</div>
-              <div>+971 50 000 0000 (Gulf Hub)</div>
+              <div>+20 100 166 8771 (WhatsApp & Calls)</div>
             </div>
 
             <div className="pt-2">
               <a
-                href="https://wa.me/201000000000"
+                href="https://wa.me/201001668771"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-[#25D366] font-semibold text-[11px] transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                <span>WhatsApp Official Desk</span>
+                <span>WhatsApp (+201001668771)</span>
               </a>
             </div>
 

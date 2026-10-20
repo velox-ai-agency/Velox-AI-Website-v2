@@ -1,22 +1,3 @@
-export interface TeamMember {
-  name: { ar: string; en: string };
-  role: { ar: string; en: string };
-  bio: { ar: string; en: string };
-  avatar: string;
-  linkedin: string;
-}
-
-export interface RegionalHub {
-  city: { ar: string; en: string };
-  country: { ar: string; en: string };
-  district: { ar: string; en: string };
-  address: { ar: string; en: string };
-  type: { ar: string; en: string };
-  image: string;
-  phone: string;
-  email: string;
-}
-
 export const companyData = {
   name: 'Velox AI',
   domain: 'veloxai.work',
@@ -24,6 +5,12 @@ export const companyData = {
     ar: 'مساعدو ذكاء اصطناعي لفرق العمل في مصر والخليج',
     en: 'AI assistants for teams in Egypt and the GCC',
   },
+  whatsapp: {
+    number: '+201001668771',
+    display: '+20 100 166 8771',
+    link: 'https://wa.me/201001668771',
+  },
+  email: 'veloxai.work@gmail.com',
   socialLinks: {
     x: 'https://x.com/VeloxAi92328',
     instagram: 'https://www.instagram.com/veloxai2000/',
@@ -65,89 +52,6 @@ export const companyData = {
         ar: 'وكلاؤنا يفهمون نبرة التعامل الراقية واللهجات المصرية والخليجية (النجدية، الحجازية، الإماراتية) بطلاقة تامة.',
         en: 'Our conversational engines natively comprehend Egyptian and Gulf Arabic dialects with executive nuance.',
       },
-    },
-  ],
-  hubs: [
-    {
-      city: { ar: 'القاهرة', en: 'Cairo' },
-      country: { ar: 'مصر', en: 'Egypt' },
-      district: { ar: 'التجمع الخامس (شارع التسعين)', en: 'New Cairo Tech District (90th St)' },
-      address: {
-        ar: 'مجمع مكاتب الأعمال الذكية، التجمع الخامس، القاهرة الجديدة',
-        en: 'Smart Business Park, South 90th Street, New Cairo',
-      },
-      type: { ar: 'المقر الهندسي الإقليمي', en: 'Regional Engineering HQ' },
-      image: 'https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=800&q=80',
-      phone: '+20 100 000 0000',
-      email: 'veloxai.work@gmail.com',
-    },
-    {
-      city: { ar: 'الرياض', en: 'Riyadh' },
-      country: { ar: 'المملكة العربية السعودية', en: 'Saudi Arabia' },
-      district: { ar: 'طريق الملك فهد، حي العليا', en: 'King Fahd Road, Al Olaya' },
-      address: {
-        ar: 'برج المملكة للأعمال، حي العليا، الرياض 12214',
-        en: 'Kingdom Business Tower, Al Olaya, Riyadh 12214',
-      },
-      type: { ar: 'مركز الشراكات والحلول المؤسسية بالخليج', en: 'GCC Enterprise Solutions Hub' },
-      image: 'https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=800&q=80',
-      phone: '+966 50 000 0000',
-      email: 'veloxai.work@gmail.com',
-    },
-    {
-      city: { ar: 'دبي', en: 'Dubai' },
-      country: { ar: 'الإمارات العربية المتحدة', en: 'United Arab Emirates' },
-      district: { ar: 'مركز دبي المالي العالمي (DIFC)', en: 'Dubai International Financial Centre (DIFC)' },
-      address: {
-        ar: 'بوابة مركز دبي المالي، المبنى رقم 4، الطابق 11',
-        en: 'Gate Precinct, Building 4, Floor 11, DIFC',
-      },
-      type: { ar: 'مركز أتمتة النمو والتجارة الفاخرة', en: 'Growth & Luxury Concierge Lab' },
-      image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
-      phone: '+971 50 000 0000',
-      email: 'veloxai.work@gmail.com',
-    },
-  ],
-  team: [
-    {
-      name: { ar: 'د. زياد النجار', en: 'Dr. Ziad El-Naggar' },
-      role: { ar: 'المؤسس والرئيس التنفيذي للهندسة', en: 'Founder & Chief Solutions Architect' },
-      bio: {
-        ar: 'مهندس نظم ومستشار سابق لأتمتة البنى التحتية لكبرى المؤسسات في الخليج ومصر، يحمل دكتوراه في النظم الموزعة.',
-        en: 'Systems engineer and former infrastructure consultant for regional conglomerates, PhD in Distributed Systems.',
-      },
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-      linkedin: 'https://linkedin.com/in/ziadelnaggar',
-    },
-    {
-      name: { ar: 'نور الزهراني', en: 'Nour Al-Zahrani' },
-      role: { ar: 'نائب الرئيس لشراكات الخليج والامتثال', en: 'VP, GCC Partnerships & Compliance' },
-      bio: {
-        ar: 'خبرة تزيد عن 12 عاماً في قيادة التحول الرقمي للقطاعين المصرفي والصحي بالمملكة العربية السعودية والإمارات.',
-        en: 'Over 12 years spearheading digital transformation initiatives across banking & healthcare in KSA and UAE.',
-      },
-      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-      linkedin: 'https://linkedin.com/in/nourzahrani',
-    },
-    {
-      name: { ar: 'م. عمر عبد الرحيم', en: 'Eng. Omar Abdel-Rahim' },
-      role: { ar: 'رئيس قسم نماذج الوكلاء والأبحاث', en: 'Head of Autonomous Agent Systems' },
-      bio: {
-        ar: 'متخصص في تدريب نماذج المعالجة اللغوية الطبيعية العربية وبناء أطر عمل الوكلاء متعددي الخطوات (Multi-Agent Workflows).',
-        en: 'Specialized in Arabic LLM adaptation and complex multi-agent reasoning graphs for enterprise throughput.',
-      },
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-      linkedin: 'https://linkedin.com/in/omarabdelrahim',
-    },
-    {
-      name: { ar: 'سارة القاسمي', en: 'Sara Al-Qasimi' },
-      role: { ar: 'مديرة تجربة العميل والنمو الرقمي', en: 'Director of Growth & Customer Experience' },
-      bio: {
-        ar: 'قادت إطلاق منظومات التواصل عبر الواتساب لأكثر من 80 علامة تجارية مرموقة في قطاعات العقارات والضيافة والتجزئة.',
-        en: 'Pioneered conversational WhatsApp deployment for over 80 prestige brands across hospitality and luxury real estate.',
-      },
-      avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80',
-      linkedin: 'https://linkedin.com/in/saraalqasimi',
     },
   ],
   techStackPartners: [

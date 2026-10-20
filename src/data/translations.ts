@@ -54,6 +54,27 @@ export interface TranslationContent {
     growthTitle: string;
     growthDesc: string;
   };
+  trustedBySection: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    sectors: {
+      all: string;
+      manufacturing: string;
+      ecommerce: string;
+      finance: string;
+    };
+    statsSummary: string;
+    verifiedBadge: string;
+  };
+  successStories: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    verifiedResults: string;
+    viewCaseStudy: string;
+    requestSimilar: string;
+  };
   useCases: {
     badge: string;
     title: string;
@@ -88,14 +109,29 @@ export interface TranslationContent {
     complianceBadge: string;
     bookAuditSession: string;
   };
+  faq: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    allCategories: string;
+    categories: {
+      timelines: string;
+      integrations: string;
+      security: string;
+      roi: string;
+      support: string;
+    };
+    stillHaveQuestions: string;
+    chatWithArchitect: string;
+    requestAuditCta: string;
+  };
   about: {
     badge: string;
     title: string;
     mission: string;
     philosophyTitle: string;
     philosophyDesc: string;
-    hubsTitle: string;
-    teamTitle: string;
   };
   blog: {
     badge: string;
@@ -126,7 +162,6 @@ export interface TranslationContent {
     privacy: string;
     terms: string;
     allRightsReserved: string;
-    regionalPresence: string;
   };
 }
 
@@ -222,6 +257,27 @@ export const translations: Record<Language, TranslationContent> = {
       growthTitle: 'محركات النمو وجذب العملاء (Growth & Lead Gen)',
       growthDesc: 'نظم استقطاب وتأهيل العملاء المحتملين آلياً عبر القنوات المفضلة في المنطقة كواتساب ولينكد إن، مع صياغة رسائل موجهة واستجابة فورية 24/7.',
     },
+    trustedBySection: {
+      kicker: 'موثوقية مؤسسية مثبتة',
+      title: 'موثوق به من رواد الصناعة وكبرى الشركات',
+      subtitle: 'نمكن قطاعات التصنيع، التجارة الإلكترونية، والخدمات المالية في مصر والخليج من التشغيل الذاتي بأعلى معايير الدقة والأمان.',
+      sectors: {
+        all: 'كافة القطاعات',
+        manufacturing: 'التصنيع والإنتاج',
+        ecommerce: 'التجارة الإلكترونية والتجزئة',
+        finance: 'الخدمات المالية والمدفوعات',
+      },
+      statsSummary: 'أكثر من 500 منظومة أتمتة قيد التشغيل الفعلي في خطوط الإنتاج والمنصات الرقمية',
+      verifiedBadge: 'أنظمة معتمدة للتشغيل المؤسسي',
+    },
+    successStories: {
+      kicker: 'قصص نجاح مثبتة بالأرقام',
+      title: 'نتائج حقيقية لأتمتة العمليات مع شركائنا',
+      subtitle: 'تعرف على كيفية انتقال كبرى الشركات في مصر والخليج من هدر الوقت اليدوي إلى منظومات ذكاء اصطناعي ذاتية التشغيل حققت عوائد استثمارية قياسية.',
+      verifiedResults: 'نتائج تشغيلية مدققة وموثقة',
+      viewCaseStudy: 'استكشف دراسة الحالة الكاملة',
+      requestSimilar: 'احسب العائد التشغيلي لمؤسستك',
+    },
     useCases: {
       badge: 'معرض المنظومات المنفذة',
       title: '10 حالات استخدام موثقة بالأرقام والنتائج',
@@ -256,14 +312,29 @@ export const translations: Record<Language, TranslationContent> = {
       complianceBadge: 'جاهز للامتثال التنظيمي المحلي',
       bookAuditSession: 'حجز جلسة تدقيق هندسي معمقة مع خبرائنا',
     },
+    faq: {
+      kicker: 'إجابات واضحة لأسئلة المؤسسات',
+      title: 'الأسئلة الشائعة حول خدمات الأتمتة والتنفيذ',
+      subtitle: 'كل ما يحتاجه صناع القرار من تفاصيل حول الجداول الزمنية، تكامل الأنظمة القديمة، أمن البيانات، وحساب العائد على الاستثمار.',
+      searchPlaceholder: 'ابحث في الأسئلة (مثال: الجدول الزمني، الأمان، ERP، التكلفة)...',
+      allCategories: 'كافة الأسئلة',
+      categories: {
+        timelines: 'الجداول الزمنية والتسليم',
+        integrations: 'التكامل والأنظمة',
+        security: 'الأمان وسيادة البيانات',
+        roi: 'التسعير والعائد المالي',
+        support: 'الدقة والدعم الفني',
+      },
+      stillHaveQuestions: 'هل لديك استفسار محدد يخص بيئة عمل شركتك؟',
+      chatWithArchitect: 'محادثة مباشرة مع مهندس حلول عبر الواتساب',
+      requestAuditCta: 'اطلب تدقيق أتمتة مجاني وشامل',
+    },
     about: {
       badge: 'من نحن ورؤيتنا',
       title: 'الهندسة الدقيقة تلتقي مع واقع الأعمال في الشرق الأوسط',
       mission: 'تأسست فيلوكس للذكاء الاصطناعي (Velox AI) برؤية واضحة: سد الفجوة بين الابتكارات العالمية في الذكاء الاصطناعي والاحتياجات التشغيلية الحقيقية لشركات المنطقة في مصر ودول مجلس التعاون الخليجي.',
       philosophyTitle: 'مبادئنا الهندسية',
       philosophyDesc: 'لا نقدم حلولاً جاهزة معلبة أو شات بوت سطحي، بل نبني أنظمة ذكاء اصطناعي مؤسسية متكاملة تقيس نجاحها بالساعات الموفرة والأرباح المحققة.',
-      hubsTitle: 'مراكزنا الإقليمية',
-      teamTitle: 'القيادة الهندسية والخبراء',
     },
     blog: {
       badge: 'مركز المعرفة والأبحاث',
@@ -294,7 +365,6 @@ export const translations: Record<Language, TranslationContent> = {
       privacy: 'سياسة الخصوصية وسيادة البيانات',
       terms: 'شروط الخدمة',
       allRightsReserved: 'جميع الحقوق محفوظة © 2026 فيلوكس للذكاء الاصطناعي (veloxai.work)',
-      regionalPresence: 'مكاتبنا: القاهرة (التجمع الخامس) • الرياض (العليا) • دبي (مركز دبي المالي العالمي)',
     },
   },
   en: {
@@ -388,6 +458,27 @@ export const translations: Record<Language, TranslationContent> = {
       growthTitle: 'Growth & Lead Generation',
       growthDesc: 'Automated omnichannel customer acquisition, intelligent lead qualification on WhatsApp & LinkedIn, and 24/7 real-time buyer engagement.',
     },
+    trustedBySection: {
+      kicker: 'PROVEN ENTERPRISE RELIABILITY',
+      title: 'Trusted by Industry Leaders Across Strategic Sectors',
+      subtitle: 'Powering autonomous operations, real-time telemetry, and resilient agentic workflows for enterprise leaders in Manufacturing, E-commerce, and Finance.',
+      sectors: {
+        all: 'All Sectors',
+        manufacturing: 'Manufacturing',
+        ecommerce: 'E-commerce & Retail',
+        finance: 'Finance & FinTech',
+      },
+      statsSummary: '500+ autonomous pipelines active across industrial lines, retail clouds, and banking networks',
+      verifiedBadge: 'Production-Grade Enterprise Certified',
+    },
+    successStories: {
+      kicker: 'PROVEN CLIENT IMPACT',
+      title: 'Measurable Enterprise Outcomes & Client Stories',
+      subtitle: 'See how leading enterprises in Egypt and the GCC transitioned from manual operational bottlenecks to high-velocity autonomous agents with verifiable ROI.',
+      verifiedResults: 'Audited Operational Results',
+      viewCaseStudy: 'Explore Full Architecture',
+      requestSimilar: 'Calculate Your Projected ROI',
+    },
     useCases: {
       badge: 'Verified Deployments',
       title: '10 High-Impact Enterprise Use Cases',
@@ -422,14 +513,29 @@ export const translations: Record<Language, TranslationContent> = {
       complianceBadge: 'Regional Compliance Guaranteed',
       bookAuditSession: 'Schedule In-Depth Architectural Review',
     },
+    faq: {
+      kicker: 'CLARITY FOR DECISION-MAKERS',
+      title: 'Frequently Asked Questions & Implementation Guide',
+      subtitle: 'Clear, transparent answers on deployment roadmaps, legacy ERP integrations, data sovereignty, security, and proven ROI metrics.',
+      searchPlaceholder: 'Search FAQs (e.g., timeline, security, ERP, cost, accuracy)...',
+      allCategories: 'All Categories',
+      categories: {
+        timelines: 'Timelines & Delivery',
+        integrations: 'Integrations & Stack',
+        security: 'Security & Sovereignty',
+        roi: 'Pricing & ROI',
+        support: 'Accuracy & SLAs',
+      },
+      stillHaveQuestions: 'Have a unique integration challenge or custom requirement?',
+      chatWithArchitect: 'Live WhatsApp Consultation with a Solutions Architect',
+      requestAuditCta: 'Request a Free Technical Feasibility Audit',
+    },
     about: {
       badge: 'Who We Are',
       title: 'Precision Engineering Meets Middle East Business Dynamics',
       mission: 'Velox AI was founded with a single mission: bridging the gap between frontier AI technology and the practical operational realities of enterprises in Egypt and the GCC.',
       philosophyTitle: 'Our Engineering Philosophy',
       philosophyDesc: 'We reject generic wrappers and brittle chatbots. We build resilient, sovereign-ready AI systems measured strictly by time saved and revenue unlocked.',
-      hubsTitle: 'Regional Hubs',
-      teamTitle: 'Leadership & Systems Architects',
     },
     blog: {
       badge: 'Knowledge Hub',
@@ -460,7 +566,6 @@ export const translations: Record<Language, TranslationContent> = {
       privacy: 'Data Sovereignty & Privacy Policy',
       terms: 'Terms of Service',
       allRightsReserved: 'All Rights Reserved © 2026 Velox AI (veloxai.work)',
-      regionalPresence: 'Offices: New Cairo Tech District • Riyadh (Al Olaya) • Dubai (DIFC)',
     },
   },
 };

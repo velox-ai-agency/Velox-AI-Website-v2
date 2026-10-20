@@ -17,40 +17,19 @@
     --theme-text-body: #94a3b8;
   }
 
-  [data-theme="gold"] {
-    --theme-bg-main: #070709;
-    --theme-bg-elevated: #111116;
-    --theme-bg-card: rgba(22, 22, 28, 0.85);
-    --theme-border: rgba(212, 175, 55, 0.25);
-    --theme-accent: #d4af37;
-    --theme-accent-hover: #f59e0b;
-    --theme-glow: rgba(212, 175, 55, 0.35);
-    --theme-text-title: #ffffff;
-    --theme-text-body: #a1a1aa;
-  }
-
-  [data-theme="emerald"] {
-    --theme-bg-main: #050f0a;
-    --theme-bg-elevated: #091a12;
-    --theme-bg-card: rgba(12, 34, 25, 0.85);
-    --theme-border: rgba(16, 185, 129, 0.25);
-    --theme-accent: #10b981;
-    --theme-accent-hover: #34d399;
-    --theme-glow: rgba(16, 185, 129, 0.35);
-    --theme-text-title: #ffffff;
-    --theme-text-body: #86efac;
-  }
-
+  [data-theme="cyan"],
+  [data-theme="gold"],
+  [data-theme="emerald"],
   [data-theme="light"] {
-    --theme-bg-main: #f8fafc;
-    --theme-bg-elevated: #ffffff;
-    --theme-bg-card: rgba(255, 255, 255, 0.95);
-    --theme-border: rgba(15, 23, 42, 0.12);
-    --theme-accent: #0284c7;
-    --theme-accent-hover: #0369a1;
-    --theme-glow: rgba(2, 132, 199, 0.2);
-    --theme-text-title: #0f172a;
-    --theme-text-body: #475569;
+    --theme-bg-main: #060a12;
+    --theme-bg-elevated: #0a1120;
+    --theme-bg-card: rgba(12, 22, 39, 0.85);
+    --theme-border: rgba(0, 210, 255, 0.2);
+    --theme-accent: #00d2ff;
+    --theme-accent-hover: #38bdf8;
+    --theme-glow: rgba(0, 210, 255, 0.35);
+    --theme-text-title: #ffffff;
+    --theme-text-body: #94a3b8;
   }
 
   body {

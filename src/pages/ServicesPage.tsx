@@ -57,7 +57,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   }, [activeService, language, isAr]);
 
   return (
-    <div className="py-16 sm:py-24 bg-[#060a12] min-h-screen">
+    <div className="py-16 sm:py-24 bg-[var(--theme-bg-main)] min-h-screen text-[var(--theme-text-body)] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Page Header */}

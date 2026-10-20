@@ -129,16 +129,16 @@ export const VeloxLogo: React.FC<VeloxLogoProps> = ({
     v4: '/assets/logos/velox-v4.jpg',
   };
 
-  const imgSrc = imageSrcMap[variant] || '/assets/logos/velox-v2.jpg';
+  const imgSrc = imageSrcMap[variant] || '/assets/aistudio/velox-logo_2__84d8ab5d.png';
 
   return (
     <div className={`inline-flex items-center gap-3 ${className}`}>
       {/* Logo Graphic Container */}
       <div className={`relative ${sizeMap[size]} shrink-0 flex items-center justify-center`}>
         {isImageVariant ? (
-          <div className={`relative w-full h-full rounded-xl overflow-hidden shadow-lg transition-all duration-300 ${
+          <div className={`relative w-full h-full rounded-xl overflow-hidden transition-all duration-300 ${
             variant === 'original-asset'
-              ? 'bg-white p-1 border border-slate-200'
+              ? 'bg-white p-1 border border-cyan-400/50 shadow-[0_0_15px_rgba(0,210,255,0.3)] hover:border-cyan-400 hover:shadow-[0_0_20px_rgba(0,210,255,0.5)]'
               : 'border border-[var(--theme-border)] shadow-[0_0_20px_rgba(0,210,255,0.2)]'
           }`}>
             <img
@@ -146,7 +146,7 @@ export const VeloxLogo: React.FC<VeloxLogoProps> = ({
               alt="Velox AI Logo"
               className={`w-full h-full ${variant === 'original-asset' ? 'object-contain' : 'object-cover'}`}
               onError={(e) => {
-                (e.target as HTMLImageElement).src = '/assets/velox-logo-dark.jpg';
+                (e.target as HTMLImageElement).src = '/assets/aistudio/velox-logo_2__84d8ab5d.png';
               }}
             />
             {variant !== 'original-asset' && (

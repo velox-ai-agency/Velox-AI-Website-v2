@@ -129,11 +129,11 @@ export const AiAuditSection: React.FC<AiAuditSectionProps> = ({ language, onBook
       ? `تقرير تدقيق فيلوكس للذكاء الاصطناعي لمؤسسة: ${companyName}\nالقطاع: ${industry}\nالتحدي: ${bottleneck}\nالساعات الموفرة شهرياً: ${result.estimatedHoursSavedMonthly}\nالعائد المتوقع: ${result.roiMultiple}\nمدة التنفيذ: ${result.timeToValueDays}\nأود مناقشة هذا التقرير مع فريق المهندسين.`
       : `Velox AI Automation Audit for: ${companyName}\nIndustry: ${industry}\nBottleneck: ${bottleneck}\nHours Saved: ${result.estimatedHoursSavedMonthly}\nEstimated ROI: ${result.roiMultiple}\nTimeline: ${result.timeToValueDays}\nI would like to discuss this blueprint with your solutions team.`;
 
-    window.open(`https://wa.me/201000000000?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/201001668771?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   return (
-    <section id="automation-audit" className="py-24 relative overflow-hidden bg-[#060a12]">
+    <section id="automation-audit" className="py-24 relative overflow-hidden bg-[var(--theme-bg-main)] transition-colors duration-300">
       {/* Background glowing effects */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#00d2ff]/8 rounded-full blur-[140px] pointer-events-none"></div>
       <div className="absolute -bottom-10 right-0 w-[400px] h-[400px] bg-[#0284c7]/10 rounded-full blur-[120px] pointer-events-none"></div>

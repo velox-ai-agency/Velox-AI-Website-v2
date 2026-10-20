@@ -1,8 +1,11 @@
 import React, { useEffect } from 'react';
 import { HeroSlider } from '../components/HeroSlider';
+import { TrustedBySection } from '../components/TrustedBySection';
 import { ProofPointsSection } from '../components/ProofPointsSection';
 import { ServicesSection } from '../components/ServicesSection';
+import { SuccessStoriesSection } from '../components/SuccessStoriesSection';
 import { AiAuditSection } from '../components/AiAuditSection';
+import { FaqSection } from '../components/FaqSection';
 import { Language, translations } from '../data/translations';
 import { useCasesData } from '../data/useCasesData';
 import { 
@@ -53,7 +56,14 @@ export const HomePage: React.FC<HomePageProps> = ({
         onExploreUseCases={() => onNavigate('usecases')}
       />
 
-      {/* 2. Proof Points Stats */}
+      {/* 2. Trusted By Industry Sectors (Manufacturing, E-commerce, Finance) */}
+      <TrustedBySection
+        language={language}
+        onRequestAudit={() => onRequestAudit()}
+        onExploreUseCases={() => onNavigate('usecases')}
+      />
+
+      {/* 3. Proof Points Stats */}
       <ProofPointsSection language={language} />
 
       {/* 3. Core Services Preview */}
@@ -66,7 +76,17 @@ export const HomePage: React.FC<HomePageProps> = ({
         onExploreDetailed={() => onNavigate('services')}
       />
 
-      {/* 4. Live AI Automation Diagnostic Tool */}
+      {/* 4. Client Success Stories & Verifiable Business Metrics Carousel */}
+      <SuccessStoriesSection
+        language={language}
+        onRequestAudit={(prefill) => {
+          onNavigate('contact');
+          onRequestAudit(prefill);
+        }}
+        onExploreUseCases={() => onNavigate('usecases')}
+      />
+
+      {/* 5. Live AI Automation Diagnostic Tool */}
       <AiAuditSection
         language={language}
         onBookConsultation={(auditData) => {
@@ -76,7 +96,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       />
 
       {/* 5. Featured Use Cases Showcase */}
-      <section className="py-24 bg-[#070c16] border-t border-cyan-500/10 relative">
+      <section className="py-24 bg-[var(--theme-bg-main)] border-t border-cyan-500/10 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
@@ -149,7 +169,13 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 6. High-Impact CTA Banner */}
+      {/* 6. Frequently Asked Questions (Implementation, Timelines, Security & ROI) */}
+      <FaqSection
+        language={language}
+        onRequestAudit={() => onRequestAudit()}
+      />
+
+      {/* 7. High-Impact CTA Banner */}
       <section className="py-20 bg-gradient-to-r from-[#060e1b] via-[#091b35] to-[#060e1b] border-t border-cyan-500/25 text-center relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00d2ff]/10 border border-cyan-500/30 text-xs font-semibold text-cyan-200 font-mono">
@@ -179,12 +205,12 @@ export const HomePage: React.FC<HomePageProps> = ({
             </button>
 
             <a
-              href="https://wa.me/201000000000?text=Hello%20Velox%20AI,%20I%20would%20like%20to%20request%20an%20automation%20audit."
+              href="https://wa.me/201001668771?text=Hello%20Velox%20AI,%20I%20would%20like%20to%20request%20an%20automation%20audit."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-6 py-4 rounded-xl font-semibold text-sm sm:text-base text-white bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 transition-colors flex items-center justify-center gap-2"
             >
-              <span>{isAr ? 'واتساب مباشر للمشاريع: +201000000000' : 'Live WhatsApp Desk: +20 100 000 0000'}</span>
+              <span>{isAr ? 'واتساب مباشر للمشاريع: +201001668771' : 'Live WhatsApp Desk: +20 100 166 8771'}</span>
             </a>
           </div>
         </div>
