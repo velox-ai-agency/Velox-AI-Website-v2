@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-cairo: 'Cairo', system-ui, -apple-system, sans-serif;
+    --font-jakarta: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    
+    /* Default: Velox Cyber Azure */
+    --theme-bg-main: #060a12;
+    --theme-bg-elevated: #0a1120;
+    --theme-bg-card: rgba(12, 22, 39, 0.85);
+    --theme-border: rgba(0, 210, 255, 0.2);
+    --theme-accent: #00d2ff;
+    --theme-accent-hover: #38bdf8;
+    --theme-glow: rgba(0, 210, 255, 0.35);
+    --theme-text-title: #ffffff;
+    --theme-text-body: #94a3b8;
+  }
+
+  [data-theme="gold"] {
+    --theme-bg-main: #070709;
+    --theme-bg-elevated: #111116;
+    --theme-bg-card: rgba(22, 22, 28, 0.85);
+    --theme-border: rgba(212, 175, 55, 0.25);
+    --theme-accent: #d4af37;
+    --theme-accent-hover: #f59e0b;
+    --theme-glow: rgba(212, 175, 55, 0.35);
+    --theme-text-title: #ffffff;
+    --theme-text-body: #a1a1aa;
+  }
+
+  [data-theme="emerald"] {
+    --theme-bg-main: #050f0a;
+    --theme-bg-elevated: #091a12;
+    --theme-bg-card: rgba(12, 34, 25, 0.85);
+    --theme-border: rgba(16, 185, 129, 0.25);
+    --theme-accent: #10b981;
+    --theme-accent-hover: #34d399;
+    --theme-glow: rgba(16, 185, 129, 0.35);
+    --theme-text-title: #ffffff;
+    --theme-text-body: #86efac;
+  }
+
+  [data-theme="light"] {
+    --theme-bg-main: #f8fafc;
+    --theme-bg-elevated: #ffffff;
+    --theme-bg-card: rgba(255, 255, 255, 0.95);
+    --theme-border: rgba(15, 23, 42, 0.12);
+    --theme-accent: #0284c7;
+    --theme-accent-hover: #0369a1;
+    --theme-glow: rgba(2, 132, 199, 0.2);
+    --theme-text-title: #0f172a;
+    --theme-text-body: #475569;
+  }
+
+  body {
+    background-color: var(--theme-bg-main);
+    color: var(--theme-text-body);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Custom adaptive scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--theme-border);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--theme-accent);
+  }
+}
+
+.font-cairo {
+  font-family: var(--font-cairo);
+}
+
+.font-jakarta {
+  font-family: var(--font-jakarta);
+}
+
+/* Dynamic theme glow and accents */
+.theme-glow {
+  box-shadow: 0 0 35px -5px var(--theme-glow);
+}
+
+.theme-glow-lg {
+  box-shadow: 0 0 60px -10px var(--theme-glow);
+}
+
+.theme-card {
+  background: var(--theme-bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--theme-border);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-card:hover {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 25px -5px var(--theme-glow);
+}
+
+.theme-gradient-text {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--theme-accent) 60%, var(--theme-accent-hover) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .theme-gradient-text {
+  background: linear-gradient(135deg, #0F172A 0%, var(--theme-accent) 60%, #1E3A8A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cyan-gradient-text {
+  background: linear-gradient(135deg, #FFFFFF 0%, #00D2FF 55%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle tech grid background */
+.bg-grid-pattern {
+  background-size: 44px 44px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+[data-theme="light"] .bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
