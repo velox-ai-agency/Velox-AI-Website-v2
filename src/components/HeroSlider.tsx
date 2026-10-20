@@ -164,8 +164,9 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                 </div>
               </div>
 
-              {/* Slide Content */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              {/* Slide Content — min-height reserves space so the card does not
+                  resize between slides (CLS). */}
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center min-h-[230px] sm:min-h-[210px] md:min-h-[170px]">
                 
                 <div className="md:col-span-8 space-y-3">
                   <div 

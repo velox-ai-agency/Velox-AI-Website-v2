@@ -1,0 +1,47 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Velox AI",
+    "documentationUrl": "https://veloxai.work/about",
+    "logoUrl": "https://veloxai.work/assets/aistudio/velox-logo_2__84d8ab5d.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:veloxai.work:docs:site-index",
+      "displayName": "Velox AI — site index for AI agents",
+      "type": "text/markdown",
+      "url": "https://veloxai.work/llms.txt",
+      "description": "Curated markdown index of Velox AI's services, use cases, and company pages, structured for AI agents and LLM retrieval.",
+      "tags": ["llms-txt", "site-index", "ai-automation", "mena", "egypt", "gcc"],
+      "version": "1.0.0",
+      "updatedAt": "2026-10-21T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:veloxai.work:service:operations-automation",
+      "displayName": "Operations Automation",
+      "type": "text/html",
+      "url": "https://veloxai.work/services/operations",
+      "description": "AI automation of back-office and customer-facing processes: claims handling, order processing, scheduling, document intake, and contact-centre triage.",
+      "tags": ["operations", "automation", "back-office", "claims"],
+      "updatedAt": "2026-10-21T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:veloxai.work:service:custom-systems",
+      "displayName": "Custom AI Systems",
+      "type": "text/html",
+      "url": "https://veloxai.work/services/custom-systems",
+      "description": "Bespoke AI agents and integrations built on a client's existing ERP, CRM, and messaging stack, with Arabic dialect support.",
+      "tags": ["custom-systems", "agents", "integration", "arabic"],
+      "updatedAt": "2026-10-21T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:veloxai.work:service:growth",
+      "displayName": "Growth & Lead Generation",
+      "type": "text/html",
+      "url": "https://veloxai.work/services/growth",
+      "description": "AI-driven inbound qualification, outreach sequencing, and pipeline automation for B2B teams.",
+      "tags": ["growth", "lead-generation", "outreach", "b2b"],
+      "updatedAt": "2026-10-21T00:00:00Z"
+    }
+  ]
+}

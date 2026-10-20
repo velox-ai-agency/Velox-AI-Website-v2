@@ -1,0 +1,43 @@
+# Velox AI
+
+> Velox AI is an AI automation agency for enterprise teams in Egypt and the GCC.
+> We design, deploy, and operate AI assistants and custom agentic workflows that
+> replace manual operations. 500+ automations delivered, 98% satisfaction,
+> 10M+ hours saved, typical time-to-value 30–45 days. Bilingual Arabic/English,
+> built for Egypt PDPL, Saudi NCA, and UAE data-sovereignty requirements.
+
+Velox AI serves mid-market and enterprise clients across Egypt, Saudi Arabia,
+the United Arab Emirates, Qatar, and Kuwait. Core industries: healthcare,
+logistics and freight, financial services, real estate, and retail.
+
+## Services
+
+- [Operations Automation](https://veloxai.work/services/operations): Automating back-office and customer-facing processes — claims, order handling, scheduling, document processing, and contact-centre triage.
+- [Custom Systems](https://veloxai.work/services/custom-systems): Bespoke AI agents and integrations built on top of a client's existing ERP, CRM, and messaging stack.
+- [Growth & Lead Generation](https://veloxai.work/services/growth): AI-driven inbound qualification, outreach, and pipeline automation.
+
+## Use cases
+
+- [All use cases](https://veloxai.work/use-cases): Ten documented automation use cases with measured outcomes.
+- [Healthcare](https://veloxai.work/use-cases/healthcare): Medical approvals, insurance matching, and appointment scheduling over WhatsApp.
+- [Logistics](https://veloxai.work/use-cases/logistics): Shipment tracking, exception handling, and dispatch automation.
+- [Financial services](https://veloxai.work/use-cases/finance): Loan and claims processing, KYC document handling, and reconciliation.
+- [Real estate](https://veloxai.work/use-cases/realestate): Lead qualification, viewing scheduling, and tenant support.
+
+## Company
+
+- [About Velox AI](https://veloxai.work/about): Team, methodology, and regional compliance posture.
+- [Contact](https://veloxai.work/contact): Request a free automation audit.
+- [Blog](https://veloxai.work/blog): Research and commentary on enterprise AI adoption in MENA.
+
+## Optional
+
+- [Sitemap](https://veloxai.work/sitemap.xml): Full list of indexable URLs.
+- [AI Catalog](https://veloxai.work/.well-known/ai-catalog.json): Machine-readable capability catalog.
+
+## Contact
+
+- Email: contact@veloxai.work
+- WhatsApp: +201001668771
+- LinkedIn: https://www.linkedin.com/company/velox-ai-aa
+- Website: https://veloxai.work
