@@ -78,8 +78,8 @@ export default function App() {
 
   useEffect(() => {
     handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handleHashChange);
+    return () => window.removeEventListener('popstate', handleHashChange);
   }, [handleHashChange]);
 
   const navigateTo = (pageId: string, params: Record<string, string> = {}) => {

@@ -54,24 +54,77 @@ export function updateMetaTags(config: SeoConfig) {
   canonical.setAttribute('href', config.canonicalUrl || window.location.href);
 }
 
-export function parseHashParams(): Record<string, string> {
+// ---------------------------------------------------------------------------
+// Path-based routing (SEO-friendly). Replaces the old hash routing so that
+// each page has a real, crawlable URL (e.g. /services, /blog) instead of
+// veloxai.work/#page=services which Google treats as the homepage.
+// Old hash URLs still resolve for backward compatibility.
+// ---------------------------------------------------------------------------
+
+export const PAGE_TO_PATH: Record<string, string> = {
+  home: '/',
+  services: '/services',
+  usecases: '/use-cases',
+  blog: '/blog',
+  about: '/about',
+  contact: '/contact',
+};
+
+const PATH_TO_PAGE: Record<string, string> = {
+  '/': 'home',
+  '/services': 'services',
+  '/use-cases': 'usecases',
+  '/blog': 'blog',
+  '/about': 'about',
+  '/contact': 'contact',
+};
+
+function parseLegacyHash(): Record<string, string> | null {
   const hash = window.location.hash.replace(/^#/, '');
-  if (!hash) return {};
+  if (!hash) return null;
   const params: Record<string, string> = {};
-  const pairs = hash.split('&');
-  for (const pair of pairs) {
+  for (const pair of hash.split('&')) {
     const [key, value] = pair.split('=');
-    if (key) {
-      params[decodeURIComponent(key)] = value ? decodeURIComponent(value) : '';
-    }
+    if (key) params[decodeURIComponent(key)] = value ? decodeURIComponent(value) : '';
+  }
+  return params.page ? params : null;
+}
+
+export function parseHashParams(): Record<string, string> {
+  // Backward compatibility: translate an old hash URL into route params.
+  const legacy = parseLegacyHash();
+  if (legacy) return legacy;
+
+  const segments = window.location.pathname
+    .replace(/^\/+|\/+$/g, '')
+    .split('/')
+    .filter(Boolean);
+
+  if (segments.length === 0) return {};
+
+  const page = PATH_TO_PAGE['/' + segments[0]] || 'home';
+  const params: Record<string, string> = { page };
+
+  const sub = segments[1] ? decodeURIComponent(segments[1]) : '';
+  if (sub) {
+    if (page === 'services') params.service = sub;
+    else if (page === 'usecases') params.case = sub;
+    else if (page === 'blog') params.id = sub;
   }
   return params;
 }
 
 export function setHashParams(params: Record<string, string>) {
-  const query = Object.entries(params)
-    .filter(([_, v]) => v !== undefined && v !== '')
-    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
-    .join('&');
-  window.location.hash = query;
+  const page = params.page || 'home';
+  let path = PAGE_TO_PATH[page] || '/';
+
+  const sub = params.service || params.case || params.id;
+  if (sub) path = path.replace(/\/$/, '') + '/' + encodeURIComponent(sub);
+
+  // Clear any legacy hash so the canonical URL stays clean.
+  if (window.location.hash) {
+    window.history.replaceState({}, '', path);
+  } else if (window.location.pathname !== path) {
+    window.history.pushState({}, '', path);
+  }
 }
