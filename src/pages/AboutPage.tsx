@@ -64,7 +64,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ language, onRequestAudit }
         <div className="luxury-card rounded-3xl p-6 sm:p-10 border border-cyan-500/30 shadow-[0_0_40px_rgba(0,210,255,0.15)] flex flex-col md:flex-row items-center gap-8 bg-gradient-to-r from-[#0a1628] via-[#091526] to-[#060e1a]">
           <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl bg-white p-3 shadow-xl shrink-0 border-2 border-cyan-400 flex items-center justify-center overflow-hidden">
             <img
-              src="/assets/aistudio/velox-logo_2__84d8ab5d.png"
+              src="/assets/aistudio/velox-logo-256.webp"
               alt="Velox AI Official Brand Mark"
               className="w-full h-full object-contain"
             />

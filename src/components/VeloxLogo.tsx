@@ -47,7 +47,7 @@ export const logoVariationsData = [
     id: 'original-asset' as const,
     name: 'Original Brand Mark',
     description: 'Official Velox AI vector artwork on clean white backdrop',
-    src: '/assets/aistudio/velox-logo_2__84d8ab5d.png',
+    src: '/assets/aistudio/velox-logo-128.webp',
   },
 ];
 
@@ -122,14 +122,14 @@ export const VeloxLogo: React.FC<VeloxLogoProps> = ({
   const isImageVariant = variant !== 'vector';
   const imageSrcMap: Record<string, string> = {
     'dark-asset': '/assets/velox-logo-dark.jpg',
-    'original-asset': '/assets/aistudio/velox-logo_2__84d8ab5d.png',
+    'original-asset': '/assets/aistudio/velox-logo-128.webp',
     v1: '/assets/logos/velox-v1.jpg',
     v2: '/assets/logos/velox-v2.jpg',
     v3: '/assets/logos/velox-v3.jpg',
     v4: '/assets/logos/velox-v4.jpg',
   };
 
-  const imgSrc = imageSrcMap[variant] || '/assets/aistudio/velox-logo_2__84d8ab5d.png';
+  const imgSrc = imageSrcMap[variant] || '/assets/aistudio/velox-logo-128.webp';
 
   return (
     <div className={`inline-flex items-center gap-3 ${className}`}>
@@ -146,7 +146,7 @@ export const VeloxLogo: React.FC<VeloxLogoProps> = ({
               alt="Velox AI Logo"
               className={`w-full h-full ${variant === 'original-asset' ? 'object-contain' : 'object-cover'}`}
               onError={(e) => {
-                (e.target as HTMLImageElement).src = '/assets/aistudio/velox-logo_2__84d8ab5d.png';
+                (e.target as HTMLImageElement).src = '/assets/aistudio/velox-logo-128.webp';
               }}
             />
             {variant !== 'original-asset' && (

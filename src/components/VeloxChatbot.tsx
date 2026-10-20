@@ -195,7 +195,7 @@ export const VeloxChatbot: React.FC<VeloxChatbotProps> = ({
             {/* User's exact provided logo in circular badge */}
             <div className="relative w-9 h-9 rounded-full bg-white p-1 shadow-md border border-cyan-400/50 shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
               <img
-                src="/assets/aistudio/velox-logo_2__84d8ab5d.png"
+                src="/assets/aistudio/velox-logo-128.webp"
                 alt="Velox AI"
                 className="w-full h-full object-contain"
               />
@@ -231,7 +231,7 @@ export const VeloxChatbot: React.FC<VeloxChatbotProps> = ({
               {/* User's Provided Logo */}
               <div className="w-10 h-10 rounded-xl bg-white p-1 shadow-md border border-cyan-400/40 shrink-0 overflow-hidden">
                 <img
-                  src="/assets/aistudio/velox-logo_2__84d8ab5d.png"
+                  src="/assets/aistudio/velox-logo-128.webp"
                   alt="Velox AI"
                   className="w-full h-full object-contain"
                 />
@@ -324,7 +324,7 @@ export const VeloxChatbot: React.FC<VeloxChatbotProps> = ({
                       {!isUser && (
                         <div className="w-7 h-7 rounded-lg bg-white p-0.5 shadow-sm border border-cyan-500/40 shrink-0 self-start mt-0.5 overflow-hidden">
                           <img
-                            src="/assets/aistudio/velox-logo_2__84d8ab5d.png"
+                            src="/assets/aistudio/velox-logo-128.webp"
                             alt="Velox AI"
                             className="w-full h-full object-contain"
                           />
@@ -359,7 +359,7 @@ export const VeloxChatbot: React.FC<VeloxChatbotProps> = ({
                   <div className="flex gap-3 justify-start items-center text-xs text-slate-400">
                     <div className="w-7 h-7 rounded-lg bg-white p-0.5 shadow-sm border border-cyan-500/40 shrink-0 overflow-hidden">
                       <img
-                        src="/assets/aistudio/velox-logo_2__84d8ab5d.png"
+                        src="/assets/aistudio/velox-logo-128.webp"
                         alt="Velox AI"
                         className="w-full h-full object-contain"
                       />
