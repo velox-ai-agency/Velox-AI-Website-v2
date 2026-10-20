@@ -215,7 +215,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                       i === activeSlide ? 'w-8' : 'w-2 bg-white/20 hover:bg-white/40'
                     }`}
                     style={i === activeSlide ? { backgroundColor: 'var(--theme-accent)' } : {}}
-                    aria-label={`Go to slide ${i + 1}`}
+                    aria-label={`Show hero highlight ${i + 1} of ${slides.length}`}
+                    aria-current={i === activeSlide ? 'true' : undefined}
                   />
                 ))}
               </div>

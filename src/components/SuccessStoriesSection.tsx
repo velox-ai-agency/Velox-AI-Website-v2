@@ -458,7 +458,8 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
                     ? 'w-10 bg-[#00d2ff] shadow-[0_0_12px_rgba(0,210,255,0.6)]' 
                     : 'w-2 bg-white/20 hover:bg-white/40'
                 }`}
-                aria-label={`Go to slide ${dotIdx + 1}`}
+                aria-label={`Show success story ${dotIdx + 1} of ${stories.length}`}
+                aria-current={isCurrent ? 'true' : undefined}
               />
             );
           })}
