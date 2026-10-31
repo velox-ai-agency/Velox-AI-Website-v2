@@ -14,6 +14,7 @@ import {
 import { Language, translations } from '../data/translations';
 import { blogPosts, BlogPost } from '../data/blogData';
 import { updateMetaTags } from '../utils/seo';
+import { BlogNewsletter } from '../components/BlogNewsletter';
 
 interface BlogPageProps {
   language: Language;
@@ -59,8 +60,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({
         title: isAr
           ? 'المقالات والأبحاث الهندسية | فيلوكس للذكاء الاصطناعي'
           : 'Insights & Technical Research | Velox AI',
-        description: 'Read the latest research on enterprise AI automation, ZATCA e-invoicing, WhatsApp agents, and sovereign LLMs in Egypt and the GCC.',
-        keywords: 'AI automation research, enterprise AI GCC, ZATCA automation, WhatsApp AI agents Cairo',
+        description: 'Read the latest research on enterprise AI automation, automated e-invoicing, WhatsApp agents, and sovereign LLMs for high-growth businesses.',
+        keywords: 'AI automation research, enterprise AI, e-invoicing automation, WhatsApp AI agents, autonomous workflows',
       });
     }
   }, [language, activePost, isAr]);
@@ -182,6 +183,13 @@ export const BlogPage: React.FC<BlogPageProps> = ({
               ))}
             </div>
 
+            {/* Newsletter Signup for Readers */}
+            <BlogNewsletter
+              language={language}
+              variant="compact"
+              onRequestAudit={onRequestAudit}
+            />
+
             {/* Bottom In-article CTA */}
             <div className="p-8 rounded-3xl bg-gradient-to-r from-[#0a182d] via-[#081324] to-[#060e1a] border border-cyan-500/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-[0_0_35px_rgba(0,210,255,0.15)]">
               <div>
@@ -297,6 +305,13 @@ export const BlogPage: React.FC<BlogPageProps> = ({
                 </div>
               ))}
             </div>
+
+            {/* Newsletter Lead Capture Section for New AI Automation Case Studies */}
+            <BlogNewsletter
+              language={language}
+              variant="section"
+              onRequestAudit={onRequestAudit}
+            />
 
           </div>
         )}

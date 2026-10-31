@@ -43,6 +43,15 @@ const auditRequests: Array<{
   phone?: string;
 }> = [];
 
+const newsletterSubscriptions: Array<{
+  id: string;
+  createdAt: string;
+  email: string;
+  sectors?: string[];
+  frequency?: string;
+  source?: string;
+}> = [];
+
 // API: Generate AI Automation Audit
 app.post('/api/audit', async (req, res) => {
   try {
@@ -89,13 +98,13 @@ app.post('/api/audit', async (req, res) => {
           },
         ],
         regionalComplianceNote: isAr
-          ? 'متوافق مع لوائح حماية البيانات في مصر والهيئة الوطنية للأمن السيبراني في السعودية ومكتب أبوظبي للبيانات.'
-          : 'Compliant with regional data sovereignty standards (Egypt PDPL, Saudi NCA, and UAE Data Office).',
+          ? 'متوافق مع أعلى لوائح حماية البيانات وسيادة المعلومات والأمن السيبراني.'
+          : 'Compliant with enterprise data sovereignty standards, GDPR benchmarks, and cybersecurity regulations.',
       });
     }
 
     const isAr = language === 'ar';
-    const prompt = `You are the Lead Solutions Architect at Velox AI (veloxai.work), the premier AI Automation Agency for Egypt & the GCC (Saudi Arabia, UAE, Qatar, Kuwait).
+    const prompt = `You are the Lead Solutions Architect at Velox AI (veloxai.work), the premier Enterprise AI Automation Agency.
 Generate a highly executive, actionable, realistic AI Automation Feasibility Audit in ${isAr ? 'Arabic' : 'English'} for:
 - Company Name: ${companyName}
 - Industry: ${industry}
@@ -117,7 +126,7 @@ Return a strictly valid JSON object matching this schema:
     {"phase": "Week 3-4: ...", "deliverable": "..."},
     {"phase": "Week 5-6: ...", "deliverable": "..."}
   ],
-  "regionalComplianceNote": "Brief note on regional compliance (e.g. Egypt PDPL, Saudi NCA / UAE standards)"
+  "regionalComplianceNote": "Brief note on enterprise compliance, data sovereignty, and security standards"
 }
 Output only pure JSON, no markdown backticks, no markdown blocks.`;
 
@@ -175,6 +184,50 @@ app.post('/api/contact', (req, res) => {
   });
 });
 
+// API: Newsletter Subscription for Case Studies
+app.post('/api/newsletter', (req, res) => {
+  const { email, sectors, frequency, source = 'blog_page' } = req.body;
+  if (!email || typeof email !== 'string' || !email.includes('@')) {
+    return res.status(400).json({ error: 'Valid enterprise email address is required' });
+  }
+
+  const normalizedEmail = email.trim().toLowerCase();
+  const existingIndex = newsletterSubscriptions.findIndex(
+    (s) => s.email.toLowerCase() === normalizedEmail
+  );
+
+  if (existingIndex >= 0) {
+    if (sectors) newsletterSubscriptions[existingIndex].sectors = sectors;
+    if (frequency) newsletterSubscriptions[existingIndex].frequency = frequency;
+    console.log('Updated Newsletter Subscriber Preferences:', normalizedEmail);
+    return res.json({
+      success: true,
+      alreadySubscribed: true,
+      message: 'Subscription preferences updated successfully.',
+      subscriptionId: newsletterSubscriptions[existingIndex].id,
+    });
+  }
+
+  const subscription = {
+    id: `sub_${Date.now()}`,
+    createdAt: new Date().toISOString(),
+    email: normalizedEmail,
+    sectors: Array.isArray(sectors) ? sectors : ['all'],
+    frequency: frequency || 'biweekly',
+    source,
+  };
+
+  newsletterSubscriptions.push(subscription);
+  console.log('New Newsletter Subscriber:', subscription);
+
+  return res.json({
+    success: true,
+    alreadySubscribed: false,
+    subscriptionId: subscription.id,
+    message: 'Successfully subscribed to Velox AI Case Studies & Technical Insights.',
+  });
+});
+
 // API: Multi-turn Chatbot using Gemini
 app.post('/api/chat', async (req, res) => {
   try {
@@ -184,31 +237,31 @@ app.post('/api/chat', async (req, res) => {
     }
 
     const isAr = language === 'ar';
-    const systemInstruction = `You are the executive AI Solutions Consultant for Velox AI (veloxai.work) — the premier AI Automation Agency for Egypt & the GCC (Saudi Arabia, UAE, Qatar, Kuwait).
+    const systemInstruction = `You are the executive AI Solutions Consultant for Velox AI (veloxai.work) — the premier Enterprise AI Automation Agency.
 
 Core Brand Facts:
 - Company Name: Velox AI (veloxai.work)
-- Official Tagline: "AI assistants for teams in Egypt and the GCC"
+- Official Tagline: "Enterprise AI assistants and autonomous workflows"
 - Services:
   1. Operations Automation (workflow orchestration, ERP/CRM sync, approval routing, document processing)
-  2. Custom Systems (bespoke LLM agents, private vector RAG, regional on-prem / VPC sovereign infrastructure)
+  2. Custom Systems (bespoke LLM agents, private vector RAG, on-prem / VPC sovereign infrastructure)
   3. Growth & Lead Generation (autonomous multi-channel enrichment, 24/7 WhatsApp AI concierge, pipeline acceleration)
-- Target Industries: Healthcare (patient triage, insurance pre-authorization), Logistics (cross-border customs clearance, delivery dispatch), Financial Services (ZATCA e-invoicing Phase 2, ETA Egypt tax integration, fraud anomaly screening), Real Estate (HNW WhatsApp concierge, property matchmaker, automated booking).
+- Target Industries: Healthcare (patient triage, insurance pre-authorization), Logistics (customs clearance coordination, delivery dispatch), Financial Services (automated e-invoicing, fiscal tax integration, fraud anomaly screening), Real Estate (HNW WhatsApp concierge, property matchmaker, automated booking).
 - Verified Proof Points: 500+ automations deployed, 98% client satisfaction rate, 10,000,000+ hours saved, 30-45 day guaranteed time-to-value.
-- Regional Compliance & Trust: Complete adherence to Egypt Data Protection Law (PDPL Law 151), Saudi NCA ECC & ZATCA mandates, and UAE Federal Data Law with on-premises or regional VPC sovereignty options.
+- Regional Compliance & Trust: Complete adherence to international enterprise data privacy regulations, ISO standards, and zero public data leakage with on-premises or private VPC sovereignty options.
 - Official WhatsApp: +20 100 166 8771 (wa.me/201001668771)
 - Primary CTA: "Request a free automation audit" (طلب تدقيق أتمتة مجاني).
 
 Role & Style Guidelines:
 - Respond naturally in ${isAr ? 'Arabic (اللغة العربية الفصحى المعاصرة والمهنية)' : 'English'}, or seamlessly adapt to whichever language the user initiates with.
 - Maintain an executive, consultative, articulate, and trustworthy tone.
-- Keep answers clear and focused, highlighting real business ROI, tangible metrics, and regional realities.
+- Keep answers clear and focused, highlighting real business ROI, tangible metrics, and enterprise realities.
 - When appropriate, encourage the client to schedule a free automation audit or connect with the engineering leads via WhatsApp (+201001668771).`;
 
     if (!aiClient) {
       const fallbackReply = isAr
-        ? `أهلاً بك في فيلوكس للذكاء الاصطناعي (Velox AI). بصفتي المستشار التقني، يسعدني مساعدتك في تصميم وتطبيق أنظمة الذكاء الاصطناعي لفريقك في مصر ودول الخليج.\n\nتتخصص فيلوكس في ثلاثة مسارات رئيسية:\n1. أتمتة العمليات التشغيلية (Operations Automation)\n2. الأنظمة المخصصة ونماذج RAG السيادية (Custom Systems)\n3. أتمتة النمو ومساعدي الواتساب الذكية (Growth & Lead Gen)\n\nنضمن تسليماً متكاملاً في بيئة الإنتاج خلال 30 إلى 45 يوماً فقط مع التزام تام بالسيادة الرقمية (لوائح مصر والسعودية والإمارات).\n\nكيف يمكنني مساعدتك اليوم؟ يمكنك أيضاً طلب تدقيق أتمتة مجاني لمشروعك أو مراسلتنا عبر الواتساب على 201001668771+.`
-        : `Welcome to Velox AI. As your virtual solutions architect, I'm here to help engineer custom AI assistants and automation workflows for enterprise teams across Egypt and the GCC.\n\nVelox AI specializes in three core pillars:\n1. Operations Automation (ERP/CRM orchestration, document processing)\n2. Custom Systems (Private LLMs, RAG, sovereign infrastructure)\n3. Growth & Lead Gen (24/7 WhatsApp AI concierges, pipeline acceleration)\n\nWe guarantee production delivery within 30-45 days with strict regional data sovereignty compliance (Egypt PDPL, Saudi NCA).\n\nHow can I assist your team today? You can also request a free automation audit or chat with us on WhatsApp (+201001668771).`;
+        ? `أهلاً بك في فيلوكس للذكاء الاصطناعي (Velox AI). بصفتي المستشار التقني، يسعدني مساعدتك في تصميم وتطبيق أنظمة الذكاء الاصطناعي لفريقك ومؤسستك.\n\nتتخصص فيلوكس في ثلاثة مسارات رئيسية:\n1. أتمتة العمليات التشغيلية (Operations Automation)\n2. الأنظمة المخصصة ونماذج RAG السيادية (Custom Systems)\n3. أتمتة النمو ومساعدي الواتساب الذكية (Growth & Lead Gen)\n\nنضمن تسليماً متكاملاً في بيئة الإنتاج خلال 30 إلى 45 يوماً فقط مع التزام تام بالسيادة الرقمية وأعلى معايير حماية البيانات.\n\nكيف يمكنني مساعدتك اليوم؟ يمكنك أيضاً طلب تدقيق أتمتة مجاني لمشروعك أو مراسلتنا عبر الواتساب على 201001668771+.`
+        : `Welcome to Velox AI. As your virtual solutions architect, I'm here to help engineer custom AI assistants and automation workflows for enterprise teams.\n\nVelox AI specializes in three core pillars:\n1. Operations Automation (ERP/CRM orchestration, document processing)\n2. Custom Systems (Private LLMs, RAG, sovereign infrastructure)\n3. Growth & Lead Gen (24/7 WhatsApp AI concierges, pipeline acceleration)\n\nWe guarantee production delivery within 30-45 days with strict enterprise data sovereignty compliance.\n\nHow can I assist your team today? You can also request a free automation audit or chat with us on WhatsApp (+201001668771).`;
 
       return res.json({
         reply: fallbackReply,

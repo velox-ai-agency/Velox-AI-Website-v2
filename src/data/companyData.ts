@@ -2,8 +2,8 @@ export const companyData = {
   name: 'Velox AI',
   domain: 'veloxai.work',
   tagline: {
-    ar: 'مساعدو ذكاء اصطناعي لفرق العمل في مصر والخليج',
-    en: 'AI assistants for teams in Egypt and the GCC',
+    ar: 'مساعدو ذكاء اصطناعي ونظم أتمتة لفرق العمل والشركات',
+    en: 'AI assistants and automation systems for enterprise teams',
   },
   whatsapp: {
     number: '+201001668771',
@@ -33,10 +33,10 @@ export const companyData = {
       },
     },
     {
-      title: { ar: 'سيادة البيانات والامتثال الإقليمي', en: 'Data Sovereignty & Regional Trust' },
+      title: { ar: 'سيادة البيانات والأمن السيبراني', en: 'Data Sovereignty & Enterprise Security' },
       desc: {
-        ar: 'أنظمتنا مصممة لتتوافق مع لوائح حماية البيانات في مصر والهيئة الوطنية للأمن السيبراني بالسعودية وقوانين الإمارات.',
-        en: 'Built from ground up to comply with Egypt PDPL, Saudi NCA guidelines, and UAE data sovereignty legislation.',
+        ar: 'أنظمتنا مصممة لتتوافق مع أرفع المعايير الدولية لحماية البيانات وسيادة المعلومات وسريتها التامة.',
+        en: 'Built from the ground up to comply with leading enterprise data protection and strict sovereign data boundaries.',
       },
     },
     {
@@ -47,17 +47,17 @@ export const companyData = {
       },
     },
     {
-      title: { ar: 'فهم الثقافة واللهجة المحلية', en: 'Cultural & Dialect Fluency' },
+      title: { ar: 'فهم الثقافة المؤسسية واللغات', en: 'Cultural & Dialect Fluency' },
       desc: {
-        ar: 'وكلاؤنا يفهمون نبرة التعامل الراقية واللهجات المصرية والخليجية (النجدية، الحجازية، الإماراتية) بطلاقة تامة.',
-        en: 'Our conversational engines natively comprehend Egyptian and Gulf Arabic dialects with executive nuance.',
+        ar: 'وكلاؤنا يفهمون نبرة التعامل المؤسسية الراقية واللهجات العربية والإنجليزية بطلاقة تامة ودقة عالية.',
+        en: 'Our conversational engines natively comprehend modern business Arabic and regional dialects with executive nuance.',
       },
     },
   ],
   techStackPartners: [
     { name: 'Google Cloud & Gemini', role: 'Official AI Infrastructure Partner' },
     { name: 'Meta WhatsApp Cloud', role: 'Verified Business Solution Partner' },
-    { name: 'ZATCA & ETA Sandboxes', role: 'Certified Fiscal Integrator' },
+    { name: 'Fiscal E-Invoicing Sandboxes', role: 'Certified Fiscal Integrator' },
     { name: 'Odoo & SAP Gold Alliance', role: 'Enterprise ERP Connectors' },
   ],
 };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Language, translations } from '../data/translations';
 import { 
   Globe, 
@@ -26,6 +26,20 @@ export const Navbar: React.FC<NavbarProps> = ({
   onRequestAudit,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight > 0) {
+        const progress = Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100));
+        setScrollProgress(progress);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const t = translations[language];
   const isAr = language === 'ar';
@@ -54,6 +68,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[var(--theme-bg-main)]/95 backdrop-blur-xl border-b border-[var(--theme-border)] transition-colors duration-300">
+      {/* Scroll Reading Progress Bar */}
+      <div 
+        className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-transparent via-[#00d2ff] to-[#38bdf8] transition-all duration-150 ease-out z-50 pointer-events-none"
+        style={{ 
+          width: `${scrollProgress}%`,
+          boxShadow: '0 0 10px rgba(0, 210, 255, 0.7)'
+        }}
+        aria-hidden="true"
+      />
+
       {/* Top subtle announcement ticker */}
       <div className="bg-[var(--theme-bg-elevated)] border-b border-[var(--theme-border)] py-1.5 px-4 text-xs text-center font-medium flex items-center justify-center gap-2">
         <span 
@@ -62,8 +86,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         ></span>
         <span className="text-[var(--theme-text-title)] text-opacity-90">
           {isAr
-            ? 'مساعدو ذكاء اصطناعي معتمدون لفرق العمل في مصر ودول الخليج • تسليم متكامل في 30-45 يوماً'
-            : 'Enterprise AI Assistants for Teams in Egypt & the GCC • 30-45 Day Time-to-Value'}
+            ? 'مساعدو ذكاء اصطناعي معتمدون لفرق العمل والمؤسسات • تسليم متكامل في 30-45 يوماً'
+            : 'Enterprise AI Assistants & Autonomous Workflows • 30-45 Day Time-to-Value'}
         </span>
         <span className="hidden sm:inline-block opacity-30">|</span>
         <span 

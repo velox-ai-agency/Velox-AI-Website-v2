@@ -83,16 +83,16 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ language, onRequestAudit
       id: 'data-security-sovereignty',
       category: 'security',
       question: {
-        ar: 'أين تُعالج بيانات الشركة وكيف يتم ضمان الامتثال لقوانين حماية البيانات في مصر والخليج؟',
-        en: 'Where is enterprise data processed and how do you ensure regional data sovereignty compliance?',
+        ar: 'أين تُعالج بيانات الشركة وكيف يتم ضمان الامتثال لأعلى معايير حماية البيانات وسيادة المعلومات؟',
+        en: 'Where is enterprise data processed and how do you ensure data sovereignty and regulatory compliance?',
       },
       answer: {
-        ar: 'نلتزم بأعلى معايير سيادة البيانات وحمايتها. نوفر خيارات استضافة سحابية معزولة داخل نطاقك الجغرافي (مثل مراكز بيانات Google Cloud بالشرق الأوسط أو الخوادم المحلية للشركة On-Premise). بيانات شركتك وسجلات عملائك مشفرة بتشفير AES-256 أثناء النقل والتخزين، ولا تُستخدم إطلاقاً لتدريب أي نماذج عامة، بما يضمن الامتثال التام لقانون حماية البيانات الشخصية المصري (رقم 151 لسنة 2020) ولوائح الهيئة الوطنية للأمن السيبراني بالسعودية (NCA) وقوانين الإمارات.',
-        en: 'Data security and regional sovereignty are central to every Velox architecture. We deploy isolated, client-dedicated Virtual Private Clouds (VPCs) hosted in regional Middle East data centers or directly on your on-premise infrastructure. All proprietary data is encrypted at rest (AES-256) and in transit (TLS 1.3), and customer data is strictly segregated and never used to train external public foundation models. We are fully aligned with Egypt PDPL (Law 151/2020), Saudi NCA guidelines, and UAE data protection laws.',
+        ar: 'نلتزم بأعلى معايير سيادة البيانات وحمايتها. نوفر خيارات استضافة سحابية معزولة داخل نطاقك الجغرافي المفضل (مثل مراكز البيانات السحابية المعتمدة أو الخوادم المحلية للشركة On-Premise). بيانات شركتك وسجلات عملائك مشفرة بتشفير AES-256 أثناء النقل والتخزين، ولا تُستخدم إطلاقاً لتدريب أي نماذج عامة، بما يضمن الامتثال التام لأعلى القوانين والمعايير التنظيمية لحماية البيانات وسيادة المعلومات وتأمين البنية التحتية الحرجة.',
+        en: 'Data security and sovereign control are central to every Velox architecture. We deploy isolated, client-dedicated Virtual Private Clouds (VPCs) hosted in enterprise data centers or directly on your on-premise infrastructure. All proprietary data is encrypted at rest (AES-256) and in transit (TLS 1.3), and customer data is strictly segregated and never used to train external public foundation models. We are fully aligned with strict enterprise privacy standards, GDPR benchmarks, and corporate data protection mandates.',
       },
       highlights: [
         { ar: 'تشفير شامل AES-256 وTLS 1.3', en: 'AES-256 & TLS 1.3 Enterprise Encryption' },
-        { ar: 'امتثال لقوانين حماية البيانات بمصر والخليج', en: 'Aligned with Egypt PDPL & Saudi NCA' },
+        { ar: 'امتثال لأعلى لوائح حماية البيانات العالمية', en: 'Aligned with Enterprise Privacy Mandates' },
         { ar: 'عدم استخدام البيانات لتدريب نماذج عامة', en: 'Zero Training on Proprietary Data' },
       ],
     },
@@ -134,16 +134,16 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ language, onRequestAudit
       id: 'tax-zatca-compliance',
       category: 'integrations',
       question: {
-        ar: 'هل تدعم المنظومات الربط مع الفاتورة الإلكترونية المصرية وهيئة الزكاة السعودية (ZATCA)؟',
-        en: 'Do your pipelines integrate with Egyptian ETA and Saudi ZATCA Phase 2 e-invoicing portals?',
+        ar: 'هل تدعم المنظومات الربط مع منظومات الفاتورة الإلكترونية والأنظمة الضريبية؟',
+        en: 'Do your pipelines integrate with enterprise e-invoicing and fiscal tax portals?',
       },
       answer: {
-        ar: 'نعم، نمتلك معمارية متخصصة ومجربة للتكامل الفوري مع متطلبات منظومة الفاتورة الإلكترونية بمصلحة الضرائب المصرية (ETA API) والمرحلة الثانية (مرحلة الربط والتكامل) لهيئة الزكاة والضريبة والجمارك السعودية (ZATCA Phase 2)، بما يشمل توليد وتوقيع ملفات XML/UBL وتشفير الأختام الرقمية (CSID) وإلغاء أخطاء المطابقة المحاسبية كلياً.',
-        en: 'Yes. We have certified, battle-tested integration connectors for both the Egyptian Tax Authority (ETA) e-invoicing portal and Saudi ZATCA Phase 2 compliance. Our systems handle automated XML/UBL schema transformation, Cryptographic Stamp Identifier (CSID) validation, QR code encoding, and real-time ledger error auditing, eliminating reconciliation drift and tax audit penalties.',
+        ar: 'نعم، نمتلك معمارية متخصصة ومجربة للتكامل الفوري مع متطلبات منظومات الفاتورة الإلكترونية الحديثة، بما يشمل توليد وتوقيع ملفات XML/UBL وتشفير الأختام الرقمية (CSID) وإلغاء أخطاء المطابقة المحاسبية كلياً ومزامنة الدفاتر مع الـ ERP لحظياً.',
+        en: 'Yes. We have certified, battle-tested integration connectors for modern enterprise e-invoicing portals and fiscal platforms. Our systems handle automated XML/UBL schema transformation, cryptographic validation, QR code encoding, and real-time ledger error auditing, eliminating reconciliation drift and tax penalties.',
       },
       highlights: [
-        { ar: 'مطابقة تامة لمتطلبات ZATCA Phase 2', en: 'Certified ZATCA Phase 2 XML/UBL' },
-        { ar: 'ربط مباشر مع مصلحة الضرائب المصرية (ETA)', en: 'Direct Egyptian Tax Authority API Sync' },
+        { ar: 'توليد وتوقيع ملفات XML/UBL آلياً', en: 'Automated XML/UBL Schema Validation' },
+        { ar: 'ربط مباشر مع بوابات الضرائب والـ ERP', en: 'Direct Enterprise Fiscal API Sync' },
         { ar: 'صفر أخطاء مطابقة أو غرامات تأخير', en: 'Zero Ledger Drift & Penalty Avoidance' },
       ],
     },
@@ -223,9 +223,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ language, onRequestAudit
       id="faq-section"
       className="py-20 sm:py-28 bg-[var(--theme-bg-main)] border-t border-cyan-500/10 relative overflow-hidden transition-colors duration-300"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 right-0 w-[500px] h-[350px] bg-cyan-500/5 rounded-full blur-[150px] pointer-events-none"></div>
-      <div className="absolute bottom-10 left-0 w-[500px] h-[350px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none"></div>
+      {/* Background ambient lighting with organic drift */}
+      <div className="absolute top-1/4 right-0 w-[500px] h-[350px] bg-cyan-500/5 rounded-full blur-[150px] pointer-events-none animate-ambient-drift"></div>
+      <div className="absolute bottom-10 left-0 w-[500px] h-[350px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none animate-ambient-drift" style={{ animationDelay: '5s' }}></div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -427,7 +427,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ language, onRequestAudit
 
                   {/* Accordion Answer Content */}
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 space-y-4 animate-in fade-in duration-200">
+                    <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 space-y-4 animate-in fade-in slide-in-from-top-1 duration-300 ease-out">
                       <p>{faq.answer[language]}</p>
 
                       {/* Bullet Highlights if available */}

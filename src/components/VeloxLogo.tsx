@@ -226,7 +226,7 @@ export const VeloxLogo: React.FC<VeloxLogoProps> = ({
                 border: `1px solid ${palette.accentColor}40`,
               }}
             >
-              EGYPT &amp; GCC
+              ENTERPRISE
             </span>
           </div>
         </div>

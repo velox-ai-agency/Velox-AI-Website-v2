@@ -63,7 +63,7 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
       company: { ar: 'أطلس للصناعات الثقيلة والمسابك', en: 'Atlas Heavy Forge & Industries' },
       industry: { ar: 'التصنيع والإنتاج الثقيل', en: 'Manufacturing & Heavy Industry' },
       sectorCode: 'manufacturing',
-      location: { ar: 'القاهرة والمنطقة الصناعية بالسويس', en: 'Cairo & Suez Industrial Zone' },
+      location: { ar: 'المنطقة الصناعية ومرافق التوزيع الكبرى', en: 'Primary Manufacturing & Distribution Hub' },
       architectureTitle: { 
         ar: 'منظومة مزامنة SCADA التنبؤية وجدولة ماكينات الـ ERP', 
         en: 'Predictive IoT SCADA Sync & Autonomous ERP Scheduling' 
@@ -89,15 +89,15 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
       company: { ar: 'أومني كارت للتجارة الرقمية', en: 'OmniCart Retail Cloud' },
       industry: { ar: 'التجارة الإلكترونية والتجزئة', en: 'E-commerce & Retail' },
       sectorCode: 'ecommerce',
-      location: { ar: 'الرياض والقاهرة', en: 'Riyadh & Cairo' },
+      location: { ar: 'المستودعات المركزية ومراكز التوزيع', en: 'Fulfillment Centers & Omnichannel Hubs' },
       architectureTitle: { 
         ar: 'وكيل تأكيد طلبات الدفع عند الاستلام وفرز المرتجعات', 
         en: 'Autonomous WhatsApp COD Confirmation & Return Triage' 
       },
       timeToValue: { ar: '28 يوماً للتشغيل عبر 3 دول', en: '28 Days Multi-Country Deployment' },
       quote: {
-        ar: 'كانت إدارة 25 ألف طلب يومياً مع متابعة تأكيدات الدفع عند الاستلام ترهق فريق خدمة العملاء لدينا. قامت فيلوكس بهندسة وكيل واتساب ذكي يتقن اللهجات المصرية والخليجية ويفرز طلبات المرتجعات في أقل من 4 ثوانٍ. ارتفعت سرعة حل التذاكر بنسبة 88% مع توفير 620 ساعة عمل شهرياً لفريق العمليات.',
-        en: 'Handling 25,000 daily orders with fluctuating cash-on-delivery confirmations was overwhelming our support agents. Velox engineered an autonomous WhatsApp agent with Egyptian and Gulf dialect comprehension that verifies deliveries and triages return tickets in under 4 seconds. Our customer resolution speed improved by 88% while saving 620 hours of manual dispatch every month.',
+        ar: 'كانت إدارة 25 ألف طلب يومياً مع متابعة تأكيدات الدفع عند الاستلام ترهق فريق خدمة العملاء لدينا. قامت فيلوكس بهندسة وكيل واتساب ذكي يتقن مختلف اللهجات العربية ولغة العملاء الحية ويفرز طلبات المرتجعات في أقل من 4 ثوانٍ. ارتفعت سرعة حل التذاكر بنسبة 88% مع توفير 620 ساعة عمل شهرياً لفريق العمليات.',
+        en: 'Handling 25,000 daily orders with fluctuating cash-on-delivery confirmations was overwhelming our support agents. Velox engineered an autonomous WhatsApp agent with natural Arabic dialect comprehension that verifies deliveries and triages return tickets in under 4 seconds. Our customer resolution speed improved by 88% while saving 620 hours of manual dispatch every month.',
       },
       avatarBg: 'from-[#00d2ff]/20 to-[#1e3a8a]/40 border-cyan-400/40 text-cyan-200',
       avatarInitials: 'YM',
@@ -115,15 +115,15 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
       company: { ar: 'أبيكس للتقنية المالية والمدفوعات', en: 'Apex FinTech & Regional Billing' },
       industry: { ar: 'الخدمات المالية والمدفوعات', en: 'Finance & FinTech' },
       sectorCode: 'finance',
-      location: { ar: 'القاهرة ودبي', en: 'Cairo & Dubai' },
+      location: { ar: 'القطاع المالي والمصرفي الإقليمي', en: 'Enterprise Financial Operations' },
       architectureTitle: { 
         ar: 'محرك الفوترة الإلكترونية والمطابقة البنكية الذاتية (ZATCA & ETA)', 
         en: 'Autonomous Fiscal Tax & Multi-Bank Reconciliation Engine' 
       },
       timeToValue: { ar: '30 يوماً للمطابقة التامة', en: '30 Days to Zero-Drift Auditing' },
       quote: {
-        ar: 'كان إصدار وتدقيق الفواتير الإلكترونية المتوافقة مع منظومة الضرائب المصرية وهيئة الزكاة السعودية ZATCA كابوساً تشغيلياً مستمراً. نشرت فيلوكس وكيلاً محاسبياً ذكياً يطابق ويوثق آلاف الفواتير فورياً بصفر تدخل بشري، مما منحنا امتثالاً ضريبياً بنسبة 100% وعائداً تشغيلياً بلغ 4.6x في غضون 4 أشهر.',
-        en: 'Generating and validating Phase 2 e-invoices across Egyptian ETA and Saudi ZATCA portals was a recurring compliance nightmare. Velox AI deployed an algorithmic reconciliation agent with zero human intervention. We attained 100% compliant e-invoicing with zero penalty risks and a 4.6x ROI on our automation investment within 4 months.',
+        ar: 'كان إصدار وتدقيق آلاف الفواتير الإلكترونية المتوافقة مع الأطر الضريبية والتنظيمية كابوساً تشغيلياً مستمراً. نشرت فيلوكس وكيلاً محاسبياً ذكياً يطابق ويوثق آلاف الفواتير فورياً بصفر تدخل بشري، مما منحنا امتثالاً ضريبياً بنسبة 100% وعائداً تشغيلياً بلغ 4.6x في غضون 4 أشهر.',
+        en: 'Generating and validating thousands of e-invoices across strict enterprise tax portals was a recurring compliance nightmare. Velox AI deployed an algorithmic reconciliation agent with zero human intervention. We attained 100% compliant e-invoicing with zero penalty risks and a 4.6x ROI on our automation investment within 4 months.',
       },
       avatarBg: 'from-[#10b981]/20 to-[#00d2ff]/20 border-emerald-400/40 text-[#10b981]',
       avatarInitials: 'KA',
@@ -141,7 +141,7 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
       company: { ar: 'شبكة مستشفيات الأمل التخصصية', en: 'Al-Amal Specialized Healthcare' },
       industry: { ar: 'الرعاية الصحية والمستشفيات', en: 'Healthcare & Hospitals' },
       sectorCode: 'healthcare',
-      location: { ar: 'الإسكندرية والجيزة', en: 'Alexandria & Giza' },
+      location: { ar: 'المجمعات الطبية والمستشفيات التخصصية', en: 'Multi-Center Hospital Network' },
       architectureTitle: { 
         ar: 'وكيل فرز الموافقات الطبية وترميز ICD-10 الذاتي', 
         en: 'Autonomous ICD-10 Triage & Insurance Pre-Auth Engine' 
@@ -167,7 +167,7 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
       company: { ar: 'إليسيان كابيتال للتطوير العقاري', en: 'Elysian Capital & Property Partners' },
       industry: { ar: 'العقارات الفاخرة والاستثمار', en: 'Luxury Real Estate & Investments' },
       sectorCode: 'realestate',
-      location: { ar: 'دبي مارينا والقاهرة الجديدة', en: 'Dubai Marina & New Cairo' },
+      location: { ar: 'المحفظة العقارية والمشاريع الاستثمارية الفاخرة', en: 'Prime Commercial & Luxury Residential Assets' },
       architectureTitle: { 
         ar: 'مستشار كبار العملاء لتأهيل المشترين وحجز الجولات 24/7', 
         en: 'Autonomous VIP WhatsApp Buyer Concierge & Tour Scheduler' 
@@ -218,9 +218,9 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 -left-40 w-[600px] h-[350px] bg-cyan-500/8 rounded-full blur-[160px] pointer-events-none"></div>
-      <div className="absolute bottom-10 -right-40 w-[600px] h-[350px] bg-blue-600/8 rounded-full blur-[160px] pointer-events-none"></div>
+      {/* Background ambient lighting with organic drift */}
+      <div className="absolute top-1/3 -left-40 w-[600px] h-[350px] bg-cyan-500/8 rounded-full blur-[160px] pointer-events-none animate-ambient-drift"></div>
+      <div className="absolute bottom-10 -right-40 w-[600px] h-[350px] bg-blue-600/8 rounded-full blur-[160px] pointer-events-none animate-ambient-drift" style={{ animationDelay: '4s' }}></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -314,10 +314,23 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
         {/* Main Success Story Showcase Card */}
         <div className="relative rounded-3xl bg-gradient-to-br from-[#0c182c] via-[#091322] to-[#060a12] border border-cyan-500/30 shadow-[0_0_60px_rgba(0,210,255,0.15)] p-6 sm:p-10 lg:p-12 overflow-hidden transition-all duration-500">
           
+          {/* Top auto-rotation slide progress bar */}
+          <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-white/5 overflow-hidden">
+            <div 
+              key={`${currentIndex}-${isPaused}`}
+              className={`h-full bg-gradient-to-r from-transparent via-[#00d2ff] to-[#38bdf8] shadow-[0_0_10px_#00d2ff] ${
+                isPaused ? 'w-full opacity-30' : 'animate-carousel-timer'
+              }`}
+            />
+          </div>
+
           {/* Subtle watermark quote icon in background */}
           <Quote className="absolute -top-4 -right-4 rtl:-left-4 rtl:right-auto w-36 h-36 text-cyan-400/[0.04] pointer-events-none" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div 
+            key={currentStory.id}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center animate-in fade-in slide-in-from-bottom-2 duration-500 ease-out"
+          >
             
             {/* Left 7 Columns: Client Profile, Testimonial Quote, Deployed Architecture */}
             <div className="lg:col-span-7 space-y-6">

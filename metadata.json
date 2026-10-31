@@ -1,6 +1,6 @@
 {
   "name": "Velox AI - AI Automation Agency for Egypt & GCC",
-  "description": "AI assistants and intelligent automation systems for forward-thinking enterprises and teams across Egypt and the GCC.",
+  "description": "AI assistants and intelligent automation systems for forward-thinking enterprises and teams.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -68,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="p-3 rounded-xl bg-white/[0.02] border border-[var(--theme-border)] space-y-1.5 text-[11px]">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
-                <span>{isAr ? 'متوافق مع لوائح حماية البيانات المصرية وقوانين الأمن السيبراني بالخليج' : 'Compliant with Egypt PDPL & Saudi NCA Sovereignty'}</span>
+                <span>{isAr ? 'متوافق مع لوائح حماية البيانات وسيادة المعلومات والأمن السيبراني' : 'Enterprise Data Sovereignty & Cybersecurity Compliance'}</span>
               </div>
             </div>
           </div>

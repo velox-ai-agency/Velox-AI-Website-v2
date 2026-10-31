@@ -28,10 +28,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ language, onRequestAudit }
   useEffect(() => {
     updateMetaTags({
       title: isAr
-        ? 'عن فيلوكس للذكاء الاصطناعي | وكالة الأتمتة الرائدة لمصر والخليج'
-        : 'About Velox AI | Leading AI Automation Agency for Egypt & GCC',
+        ? 'عن فيلوكس للذكاء الاصطناعي | وكالة الأتمتة المؤسسية الرائدة'
+        : 'About Velox AI | Leading Enterprise AI Automation Agency',
       description: companyData.tagline[language],
-      keywords: 'Velox AI, AI automation Egypt, AI chatbot GCC, enterprise AI agency, autonomous agents',
+      keywords: 'Velox AI, AI automation agency, enterprise AI assistants, autonomous agents, workflow automation',
     });
   }, [language, isAr]);
 
@@ -79,7 +79,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ language, onRequestAudit }
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
               {isAr
                 ? 'يجسد شعار فيلوكس تقاطع السرعة الفائقة مع عقد الشبكات العصبية للذكاء الاصطناعي، ليعبر عن رسالتنا في تمكين فرق العمل من التحول نحو مسارات أتمتة ذاتية وسلسة ترفع الإنتاجية إلى أقصى طاقاتها.'
-                : 'The Velox mark embodies the convergence of operational velocity with autonomous neural agent networks, symbolizing our commitment to friction-free enterprise automation across Egypt and the GCC.'}
+                : 'The Velox mark embodies the convergence of operational velocity with autonomous neural agent networks, symbolizing our commitment to friction-free enterprise automation worldwide.'}
             </p>
           </div>
         </div>

@@ -141,8 +141,8 @@ export const servicesData: ServiceItem[] = [
         en: 'Multi-agent network covering specialized roles (financial analyst, compliance auditor, support concierge)',
       },
       {
-        ar: 'بنية استضافة آمنة متوافقة مع لوائح مصر وهيئة الأمن السيبراني السعودية',
-        en: 'Compliant sovereign infrastructure adhering to Egypt PDPL, Saudi NCA, and UAE Data Sovereignty laws',
+        ar: 'بنية استضافة آمنة متوافقة مع أعلى معايير سيادة البيانات والأمن السيبراني',
+        en: 'Compliant sovereign infrastructure adhering to strict enterprise privacy and data protection mandates',
       },
       {
         ar: 'واجهات مستخدم تفاعلية مخصصة للويب وتطبيقات الهواتف والواتساب',
@@ -216,16 +216,16 @@ export const servicesData: ServiceItem[] = [
       en: '24/7 autonomous buyer qualification and omnichannel conversion engines',
     },
     overview: {
-      ar: 'في أسواق مصر والخليج، يعتبر الواتساب ولينكد إن هما شريان إتمام الصفقات الكبرى. نصمم منظومات نمو مدعومة بالذكاء الاصطناعي تجيب على استفسارات العملاء فورياً، وتتحقق من ميزانياتهم وجديتهم، وتحجز المواعيد في تقاويم مسؤولي المبيعات بشكل تلقائي.',
-      en: 'In Egypt and the GCC, WhatsApp and LinkedIn are the epicenter of high-value commerce. We engineer intelligent growth engines that engage high-intent prospects within seconds, qualify budgets and intent, and automatically book qualified consultations onto your sales team\'s calendar.',
+      ar: 'يعتبر الواتساب ولينكد إن هما شريان إتمام الصفقات الكبرى لفرق المبيعات الحديثة. نصمم منظومات نمو مدعومة بالذكاء الاصطناعي تجيب على استفسارات العملاء فورياً، وتتحقق من ميزانياتهم وجديتهم، وتحجز المواعيد في تقاويم مسؤولي المبيعات بشكل تلقائي.',
+      en: 'Modern high-value commerce thrives on instant conversational channels like WhatsApp and LinkedIn. We engineer intelligent growth engines that engage high-intent prospects within seconds, qualify budgets and intent, and automatically book qualified consultations onto your sales team\'s calendar.',
     },
     timeline: '25-35 Days',
     expectedRoi: '3.8x - 5.5x Pipeline Acceleration',
     iconName: 'TrendingUp',
     deliverables: [
       {
-        ar: 'وكيل مبيعات واتساب فوري ثنائي اللغة (عربي وخليجي ومصري + إنجليزي)',
-        en: 'Bilingual conversational WhatsApp agent with deep dialectal Arabic (Egyptian/Gulf) and English fluency',
+        ar: 'وكيل مبيعات واتساب فوري ثنائي اللغة يتقن مختلف اللهجات الطبيعية والإنجليزية',
+        en: 'Bilingual conversational WhatsApp agent with natural dialect comprehension and English fluency',
       },
       {
         ar: 'نظام تسجيل وتأهيل العملاء المحتملين (Lead Scoring & Routing)',
@@ -245,15 +245,15 @@ export const servicesData: ServiceItem[] = [
         step: 1,
         title: { ar: 'تحديد شخصية المشتري المثالي (ICP)', en: 'ICP Definition & Funnel Architecture' },
         desc: {
-          ar: 'تحديد معايير التأهيل الصارمة (حجم الميزانية، المسمى الوظيفي، النطاق الجغرافي).',
+          ar: 'تحديد معايير التأهيل الصارمة (حجم الميزانية، المسمى الوظيفي، النطاق المستهدف).',
           en: 'Codifying ideal buyer criteria, qualification qualification gates, and value messaging hooks.',
         },
       },
       {
         step: 2,
-        title: { ar: 'تدريب سيناريوهات المحادثة الإقليمية', en: 'Dialect-Aware Conversation Scripting' },
+        title: { ar: 'تدريب سيناريوهات المحادثة الطبيعية', en: 'Dialect-Aware Conversation Scripting' },
         desc: {
-          ar: 'صياغة نبرة تفاعلية راقية تعكس وقار العلامة التجارية وتخاطب عقلية عميل الخليج ومصر.',
+          ar: 'صياغة نبرة تفاعلية راقية تعكس وقار العلامة التجارية وتخاطب عقلية العميل والمستثمر بذكاء.',
           en: 'Fine-tuning voice tone, cultural etiquette, and persuasive consultative positioning.',
         },
       },

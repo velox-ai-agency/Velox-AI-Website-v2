@@ -12,7 +12,7 @@ export interface UseCaseItem {
   tagline: { ar: string; en: string };
   summary: { ar: string; en: string };
   clientProfile: { ar: string; en: string };
-  regionalFocus: string; // e.g. "Egypt & Saudi Arabia", "UAE & Qatar"
+  regionalFocus: string;
   problem: { ar: string; en: string };
   solution: { ar: string; en: string };
   metrics: {
@@ -23,11 +23,11 @@ export interface UseCaseItem {
     roiMultiple: string;
   };
   vehicleSpecs: {
-    modelClass: string; // e.g. "Enterprise Grade V4", "Ultra-Scale Agentic"
-    latency: string; // e.g. "0.3s"
-    throughput: string; // e.g. "25,000 tx/day"
-    compliance: string; // e.g. "HIPAA + Egypt PDPL + ZATCA"
-    autonomyLevel: string; // e.g. "Level 4 (Human-in-the-loop fallback)"
+    modelClass: string;
+    latency: string;
+    throughput: string;
+    compliance: string;
+    autonomyLevel: string;
   };
   techStack: string[];
   sampleWorkflow: Array<{ ar: string; en: string }>;
@@ -55,20 +55,20 @@ export const useCasesData: UseCaseItem[] = [
       en: '85% cut in patient queue latency with instant WhatsApp booking and EHR integration',
     },
     summary: {
-      ar: 'منظومة وكلاء ذكاء اصطناعي تفاعلية تتيح لمرضى المستشفيات والعيادات الكبرى في مصر والخليج حجز المواعيد، وإعادة جدولتها، والإجابة عن التعليمات التحضيرية للفحوصات الطبية باللهجة المحلية دون إرهاق موظفي الاستقبال.',
-      en: 'An agentic WhatsApp patient coordination layer deployed across premier hospital groups in Cairo and Riyadh, triaging patient symptom severity, booking clinics, and answering prep-instructions 24/7.',
+      ar: 'منظومة وكلاء ذكاء اصطناعي تفاعلية تتيح لمرضى المستشفيات والعيادات الكبرى حجز المواعيد، وإعادة جدولتها، والإجابة عن التعليمات التحضيرية للفحوصات الطبية باللغة الطبيعية دون إرهاق موظفي الاستقبال.',
+      en: 'An agentic WhatsApp patient coordination layer deployed across premier hospital groups, triaging patient symptom severity, booking clinics, and answering prep-instructions 24/7.',
     },
     clientProfile: {
-      ar: 'شبكة مستشفيات خاصة تضم 6 فروع في القاهرة والجيزة تستقبل أكثر من 1,500 مريض يومياً.',
-      en: 'Multi-branch private healthcare group in Cairo & Giza serving 1,500+ daily outpatients.',
+      ar: 'شبكة مستشفيات خاصة تضم 6 فروع ومراكز متخصصة تستقبل أكثر من 1,500 مريض يومياً.',
+      en: 'Multi-branch private healthcare group serving 1,500+ daily outpatients across 6 medical centers.',
     },
-    regionalFocus: 'مصر والإمارات والسعودية',
+    regionalFocus: 'شبكات الرعاية الصحية والمستشفيات الكبرى',
     problem: {
       ar: 'خطوط هاتف الاستقبال مشغولة باستمرار بنسبة تزيد عن 60%، وفقدان ما يقارب 300 مريض أسبوعياً بسبب بطء الرد وتداخل مواعيد الأطباء.',
       en: 'Overwhelmed call centers dropping 60% of incoming peak-hour booking calls, resulting in lost appointments and high staff burnout.',
     },
     solution: {
-      ar: 'نشر مساعد واتساب معتمد يفهم اللهجات المصرية والخليجية، مربوط مباشرة بنظام المستشفى الطبي (HIS/EHR) يرسل تذكيرات استباقية ويقلل نسبة التخلف عن الحضور.',
+      ar: 'نشر مساعد واتساب معتمد يفهم مختلف اللهجات العربية، مربوط مباشرة بنظام المستشفى الطبي (HIS/EHR) يرسل تذكيرات استباقية ويقلل نسبة التخلف عن الحضور.',
       en: 'Deployed an accredited dialect-aware WhatsApp triage agent integrated with the hospital HIS, sending automated fasting reminders and real-time slot sync.',
     },
     metrics: {
@@ -82,7 +82,7 @@ export const useCasesData: UseCaseItem[] = [
       modelClass: 'Medical Agentic v4.2',
       latency: '0.4 ثانية',
       throughput: '18,000 استفسار/يوم',
-      compliance: 'HIPAA + قانون حماية البيانات المصري PDPL',
+      compliance: 'HIPAA + معايير حماية البيانات الطبية والسرية',
       autonomyLevel: 'مستوى 4 (تحويل تلقائي للطبيب عند الحالات الحرجة)',
     },
     techStack: ['WhatsApp Cloud API', 'Gemini 3.8 Flash', 'FastAPI', 'PostgreSQL', 'Epic/Cerner EHR Connector'],
@@ -106,22 +106,22 @@ export const useCasesData: UseCaseItem[] = [
     category: 'Custom Systems',
     categoryAr: 'أنظمة مخصصة',
     title: {
-      ar: 'التحقق الآلي من الموافقات التأمينية الطبية (مجلس الضمان الصحي CCHI والتأمين الصحي الشامل)',
-      en: 'Medical Insurance Pre-Authorization OCR & AI Validator (CCHI & Egypt UHI)',
+      ar: 'التحقق الآلي من الموافقات التأمينية الطبية وجداول التغطية الصحية',
+      en: 'Medical Insurance Pre-Authorization OCR & AI Policy Validator',
     },
     tagline: {
       ar: 'تحويل دورة الموافقة الطبية من 72 ساعة إلى 3 دقائق بنسبة مطابقة 99.8%',
       en: 'Compressing medical approval cycles from 72 hours to 3 minutes with 99.8% policy matching',
     },
     summary: {
-      ar: 'محرك استخراج ومعالجة ذكي يقرأ الوصفات الطبية والتقارير المخبرية، ويطابقها تلقائياً مع جداول تغطية بوالص التأمين ولوائح مجلس الضمان الصحي في السعودية وهيئة الرعاية بمصر.',
-      en: 'An intelligent document processing engine extracting diagnostic data from lab reports and prescriptions, validating against medical insurance policy limits and CCHI/UHI regulatory tables in real time.',
+      ar: 'محرك استخراج ومعالجة ذكي يقرأ الوصفات الطبية والتقارير المخبرية، ويطابقها تلقائياً مع جداول تغطية بوالص التأمين ولوائح الهيئات الصحية المعتمدة.',
+      en: 'An intelligent document processing engine extracting diagnostic data from lab reports and prescriptions, validating against medical insurance policy limits and health authority tables in real time.',
     },
     clientProfile: {
-      ar: 'مجمع مراكز أشعة وتحاليل بارز في الرياض وجدة يتعامل مع 14 شركة تأمين صحي كبرى.',
-      en: 'Tier-1 diagnostic & imaging center network in Riyadh & Jeddah dealing with 14 national insurers.',
+      ar: 'مجمع مراكز أشعة وتحاليل بارز يتعامل مع 14 شركة تأمين صحي كبرى.',
+      en: 'Tier-1 diagnostic & imaging center network dealing with 14 major national insurers.',
     },
-    regionalFocus: 'السعودية ومصر',
+    regionalFocus: 'الرعاية الصحية ومراكز التشخيص والأشعة',
     problem: {
       ar: 'رفض 22% من مطالبات التأمين بسبب أخطاء الترميز الطبي (ICD-10) أو نقص المرفقات، مما يسبب تأخير الإجراءات للمرضى وتجميد السيولة المالية للمستشفى.',
       en: '22% claim rejection rate due to manual ICD-10 coding discrepancies and missing attachments, freezing hospital cash flow and frustrating patients.',
@@ -141,7 +141,7 @@ export const useCasesData: UseCaseItem[] = [
       modelClass: 'Clinical Document OCR Engine',
       latency: '1.2 ثانية لكل ملف كامل',
       throughput: '8,500 مطالبة/يوم',
-      compliance: 'CCHI Saudi Standards + Waseel + Nphies API',
+      compliance: 'معايير الرقابة الصحية المعتمدة + Waseel + Nphies API',
       autonomyLevel: 'مستوى 4 (موافقة آلية للحدود القياسية)',
     },
     techStack: ['Gemini Vision API', 'Python', 'Nphies/Waseel Gateway', 'Docker', 'Redis'],
@@ -166,10 +166,10 @@ export const useCasesData: UseCaseItem[] = [
     categoryAr: 'أتمتة العمليات',
     title: {
       ar: 'نظام إدارة وتوجيه أسطول الشحن الإقليمي وتتبع التخليص الجمركي',
-      en: 'GCC Cross-Border Fleet Dispatch & Customs Clearance Tracker',
+      en: 'Multi-Terminal Freight Fleet Dispatch & Customs Clearance Tracker',
     },
     tagline: {
-      ar: 'أتمتة التنسيق بين السائقين، الموانئ، والمنافذ البرية بين مصر والسعودية والإمارات',
+      ar: 'أتمتة التنسيق بين السائقين، الموانئ، والمنافذ البرية ومراكز التوزيع الدولية',
       en: 'Autonomous logistics coordination bridging drivers, land borders, and regional sea ports',
     },
     summary: {
@@ -177,10 +177,10 @@ export const useCasesData: UseCaseItem[] = [
       en: 'An autonomous logistics coordinator bridging GPS telematics and ERP data with drivers and customs clearing agents via WhatsApp, predicting border wait times and updating consignees.',
     },
     clientProfile: {
-      ar: 'شركة نقل بري دولي تدير أسطولاً من 240 شاحنة تعمل بين مصر والأردن والسعودية والإمارات.',
-      en: 'Cross-border freight company operating 240 heavy trucks across Egypt, Jordan, KSA, and UAE.',
+      ar: 'شركة نقل وشحن دولي تدير أسطولاً من 240 شاحنة ومقطورة ثقيلة.',
+      en: 'Cross-border freight company operating 240 heavy transport units across international routes.',
     },
-    regionalFocus: 'مصر، السعودية، الإمارات',
+    regionalFocus: 'خطوط النقل البري والملاحة الدولية',
     problem: {
       ar: 'اتصالات هاتفية لا تنتهي مع السائقين للتأكد من موقع الشحنة وحالة أوراق الفسوحات الجمركية، مما يتسبب في غرامات أرضيات تأخيرية تفوق 80 ألف دولار سنوياً.',
       en: 'Manual WhatsApp check-ins and phone calls tracking consignments, causing demurrage fines exceeding $80k annually at border checkpoints.',
@@ -200,7 +200,7 @@ export const useCasesData: UseCaseItem[] = [
       modelClass: 'Fleet Telematics Agent v3',
       latency: '0.6 ثانية',
       throughput: '12,000 إشعار ومسار/يوم',
-      compliance: 'لوائح هيئة النقل العامة السعودية + هيئة الموانئ البرية بمصر',
+      compliance: 'لوائح النقل البري الدولية وهيئات الموانئ والمنافذ الجمركية',
       autonomyLevel: 'مستوى 4',
     },
     techStack: ['Telematics GPS APIs', 'WhatsApp Cloud API', 'PostgreSQL', 'Express', 'Gemini 3.8 Flash'],
@@ -236,10 +236,10 @@ export const useCasesData: UseCaseItem[] = [
       en: 'Connects barcode scanners, warehouse manifests, and ERP systems to automatically flag discrepancies, balance stock levels, and issue purchase orders to pre-vetted vendors.',
     },
     clientProfile: {
-      ar: 'سلسلة مراكز توزيع تجارة إلكترونية ومواد غذائية تغطي 12 مستودعاً في القاهرة الكبرى والمنطقة الشرقية.',
-      en: 'E-commerce FMCG fulfillment network operating 12 distribution hubs in Cairo & Eastern Province.',
+      ar: 'سلسلة مراكز توزيع تجارة إلكترونية ومواد غذائية تغطي 12 مستودعاً ومرفق إمداد مركزي.',
+      en: 'E-commerce FMCG fulfillment network operating 12 distribution hubs and micro-warehouses.',
     },
-    regionalFocus: 'مصر والسعودية',
+    regionalFocus: 'سلاسل الإمداد ومراكز التوزيع السريع',
     problem: {
       ar: 'فقدان مالي نتيجة خطأ الإدخال اليدوي للأرصدة بنسبة 4.5%، ونفاد بضائع سريعة الدوران دون علم إدارة المشتريات بالوقت المناسب.',
       en: '4.5% inventory shrinkage due to manual count errors, leading to frequent out-of-stock events on high-velocity SKUs.',
@@ -287,18 +287,18 @@ export const useCasesData: UseCaseItem[] = [
       en: 'Islamic Banking KYC & AML Compliance Screening Co-Pilot',
     },
     tagline: {
-      ar: 'فحص فوري للعملاء والوثائق مع لوائح البنك المركزي المصري ومؤسسة النقد العربي السعودي (ساما)',
-      en: 'Instant customer screening compliant with Central Bank of Egypt & SAMA/CBO regulations',
+      ar: 'فحص فوري للعملاء والوثائق ممتثل لمعايير البنوك المركزية وهيئات الرقابة المالية',
+      en: 'Instant customer screening compliant with Central Bank & Financial Regulatory guidelines',
     },
     summary: {
       ar: 'نظام فحص ذكي للمؤسسات المالية وشركات التكنولوجيا المالية (FinTech)، يتحقق من بطاقات الهوية، السجلات التجارية، والقوائم الدولية للعقوبات والمحظورين في ثوانٍ معدودة.',
       en: 'A high-security screening assistant for FinTechs and regional banks, verifying government IDs, corporate registries, and international sanctions/PEP lists in sub-second latency.',
     },
     clientProfile: {
-      ar: 'شركة تمويل استهلاكي وتمويل شركات صغيرة في القاهرة والرياض تفتح أكثر من 5,000 حساب شهرياً.',
-      en: 'Leading SME and consumer micro-finance firm in Cairo & Riyadh processing 5,000+ monthly applications.',
+      ar: 'شركة تمويل استهلاكي وتمويل شركات صغيرة ومتوسطة تفتح أكثر من 5,000 حساب شهرياً.',
+      en: 'Leading SME and consumer micro-finance firm processing 5,000+ monthly applications.',
     },
-    regionalFocus: 'مصر، السعودية، الإمارات',
+    regionalFocus: 'الخدمات المصرفية والتقنية المالية (FinTech)',
     problem: {
       ar: 'استغراق عملية التحقق من الهوية والأهلية الائتمانية 3 إلى 5 أيام عمل، مما يؤدي لانسحاب 35% من العملاء قبل إتمام المعاملة.',
       en: 'Manual KYC verification taking 3 to 5 business days, triggering a 35% application drop-off rate among high-intent borrowers.',
@@ -318,7 +318,7 @@ export const useCasesData: UseCaseItem[] = [
       modelClass: 'Bank-Grade Security Agent',
       latency: '0.9 ثانية',
       throughput: '15,000 فحص/يوم',
-      compliance: 'SAMA Compliance + CBE Regulations + AML-CFT',
+      compliance: 'معايير البنوك المركزية المعتمدة + AML-CFT Protocols',
       autonomyLevel: 'مستوى 4 (إحالة الحالات عالية المخاطر فقط للضابط المسؤول)',
     },
     techStack: ['Gemini 3.8 Flash', 'Sanctions API', 'Document OCR', 'Docker Secure Sandbox', 'Vault Encryption'],
@@ -342,22 +342,22 @@ export const useCasesData: UseCaseItem[] = [
     category: 'Operations',
     categoryAr: 'أتمتة العمليات',
     title: {
-      ar: 'محرك الفوترة الإلكترونية والمطابقة الضريبية التلقائية (منظومة الفاتورة بمصر وهيئة زكاة السعودية ZATCA)',
-      en: 'Automated Invoice Matching & E-Invoicing Engine (ZATCA & ETA Compliant)',
+      ar: 'محرك الفوترة الإلكترونية والمطابقة الضريبية التلقائية والربط المحاسبي المباشر',
+      en: 'Automated Enterprise E-Invoicing & Fiscal Reconciliation Engine',
     },
     tagline: {
-      ar: 'ربط مباشر وسلس مع مصلحة الضرائب المصرية ومنصة فاتورة بالمملكة بدون أخطاء ترحيل',
-      en: 'Seamless integration with Egyptian Tax Authority (ETA) and Saudi ZATCA Phase 2 clearance',
+      ar: 'ربط مباشر وسلس مع منصات الفاتورة الإلكترونية المعتمدة ومنظومات الضرائب بدون أخطاء ترحيل',
+      en: 'Seamless integration with certified e-invoicing platforms and governmental tax APIs',
     },
     summary: {
       ar: 'أتمتة شاملة لعمليات إصدار وتوقيع وتدقيق الفواتير الإلكترونية (B2B & B2C) ومطابقتها مع أوامر الشراء ومستندات الإدخال الجمركي والخصومات قبل الترحيل الرسمي.',
       en: 'End-to-end autonomous pipeline for generating, cryptographic signing, and auditing tax invoices against internal purchase orders before official portal submission.',
     },
     clientProfile: {
-      ar: 'مجموعة تجارية وصناعية كبرى في مدينة العاشر من رمضان وجدة تصدر أكثر من 40,000 فاتورة شهرياً.',
-      en: 'Industrial manufacturing conglomerate in 10th of Ramadan & Jeddah generating 40,000+ monthly invoices.',
+      ar: 'مجموعة تجارية وصناعية كبرى تصدر أكثر من 40,000 فاتورة شهرياً عبر مختلف الفروع.',
+      en: 'Industrial manufacturing conglomerate generating 40,000+ monthly invoices across multiple divisions.',
     },
-    regionalFocus: 'مصر والسعودية',
+    regionalFocus: 'القطاعات الصناعية والتجارية والخدمات المالية',
     problem: {
       ar: 'فريق الحسابات يقضي أكثر من 20 ساعة أسبوعياً في تصحيح أخطاء الأكواد الضريبية، مما يعرض الشركة لغرامات التأخير ومخاطر الفحص الضريبي.',
       en: 'Finance teams spending 20+ hours weekly troubleshooting tax code mismatches, facing hefty non-compliance penalties.',
@@ -377,10 +377,10 @@ export const useCasesData: UseCaseItem[] = [
       modelClass: 'Fiscal Automation Engine v3.1',
       latency: '0.3 ثانية لكل فاتورة',
       throughput: '60,000 فاتورة/يوم',
-      compliance: 'منظومة ETA المصرية + مرحلة الربط والتكامل ZATCA Phase 2',
+      compliance: 'أنظمة الفاتورة الإلكترونية المعتمدة + معايير XML/UBL المشفرة',
       autonomyLevel: 'مستوى 5 (ذاتي التشغيل بالكامل مع تنبيهات الاستثناء فقط)',
     },
-    techStack: ['ZATCA Cryptographic API', 'ETA Gateway', 'XML/UBL 2.1', 'Express', 'PostgreSQL'],
+    techStack: ['Fiscal Cryptographic API', 'Tax Gateway', 'XML/UBL 2.1', 'Express', 'PostgreSQL'],
     sampleWorkflow: [
       { ar: '1. استخراج بيانات الفاتورة من برنامج الحسابات فور إصدارها', en: '1. Invoice data ingested immediately upon generation in accounting software' },
       { ar: '2. فحص صحة الأكواد والضريبة وقيمة الخصم تلقائياً', en: '2. Automated validation of tax percentages, customer tax ID, and item codes' },
@@ -405,18 +405,18 @@ export const useCasesData: UseCaseItem[] = [
       en: 'High-Net-Worth Real Estate Lead Qualification & 3D Virtual Tour Concierge',
     },
     tagline: {
-      ar: 'تأهيل المشترين وفحص ميزانياتهم عبر الواتساب في دبي والقاهرة الجديدة والرياض 24/7',
-      en: '24/7 autonomous buyer qualification, budget vetting, and 3D tour bookings across Dubai & New Cairo',
+      ar: 'تأهيل المشترين وفحص ميزانياتهم عبر الواتساب للمشاريع العقارية الفاخرة 24/7',
+      en: '24/7 autonomous buyer qualification, budget vetting, and 3D tour bookings for luxury developments',
     },
     summary: {
       ar: 'وكيل مبيعات عقاري نخبوي يتواصل بلباقة وذكاء فائق مع عملاء العقارات الفاخرة، يقدم كتالوج الوحدات المتوفرة، ويجيب عن خطط السداد وتواريخ التسليم، ويحجز المعاينات.',
       en: 'A premier luxury property concierge engaging high-net-worth real estate buyers on WhatsApp, presenting relevant floor plans and payment milestones, and scheduling private viewing sessions.',
     },
     clientProfile: {
-      ar: 'شركة تطوير عقاري راقية في العاصمة الإدارية ودبي تدير محافظ مشاريع تتجاوز 400 مليون دولار.',
-      en: 'Luxury real estate developer in New Administrative Capital & Dubai handling $400M+ portfolio.',
+      ar: 'شركة تطوير عقاري راقية تدير محافظ مشاريع كبرى تتجاوز 400 مليون دولار.',
+      en: 'Luxury real estate developer handling $400M+ prime portfolio.',
     },
-    regionalFocus: 'الإمارات، مصر، السعودية',
+    regionalFocus: 'التطوير العقاري الفاخر ومحافظ الاستثمار',
     problem: {
       ar: 'ضياع 70% من العملاء المحتملين الذين يبدون اهتمامهم بالإعلانات في المساء أو عطلات نهاية الأسبوع، بسبب تأخر الوسطاء في الاتصال بهم.',
       en: '70% of premium ad leads going cold when inquiries arrive after business hours or weekends without immediate response.',
@@ -436,7 +436,7 @@ export const useCasesData: UseCaseItem[] = [
       modelClass: 'Luxury Sales Concierge Agent',
       latency: '0.4 ثانية',
       throughput: '10,000 محادثة نادرة/يوم',
-      compliance: 'RERA Dubai + لوائح التسويق العقاري بمصر والسعودية',
+      compliance: 'لوائح التسويق والوساطة العقارية المعتمدة',
       autonomyLevel: 'مستوى 4',
     },
     techStack: ['WhatsApp Cloud API', 'Gemini 3.8 Flash', 'Matterport 3D API', 'HubSpot CRM', 'Calendly API'],
@@ -464,18 +464,18 @@ export const useCasesData: UseCaseItem[] = [
       en: 'Multi-Portal Listing Sync & Broker Commission Automated Payouts',
     },
     tagline: {
-      ar: 'تحديث الأسعار وتوفر الوحدات لحظياً على Property Finder وBayut وAqarmap وDubizzle',
+      ar: 'تحديث الأسعار وتوفر الوحدات لحظياً على المنصات العقارية الكبرى',
       en: 'Instant synchronization of inventory, pricing, and broker commission ledger across major portals',
     },
     summary: {
-      ar: 'نظام أتمتة يربط مخزون الشركة العقارية مع جميع المنصات الإعلانية الإقليمية، ويقوم بحساب وتدقيق نسب عمولات الوسطاء والوكالات فور إتمام التعاقد دون أي أخطاء.',
-      en: 'Automated listing pipeline synchronizing active listings, reserved units, and pricing changes across Property Finder, Bayut, and local portals while calculating broker commissions.',
+      ar: 'نظام أتمتة يربط مخزون الشركة العقارية مع جميع المنصات الإعلانية، ويقوم بحساب وتدقيق نسب عمولات الوسطاء والوكالات فور إتمام التعاقد دون أي أخطاء.',
+      en: 'Automated listing pipeline synchronizing active listings, reserved units, and pricing changes across major portals while calculating broker commissions.',
     },
     clientProfile: {
       ar: 'وكالة وساطة عقارية كبرى تضم 180 مستشاراً وتسوق لأكثر من 50 مطوراً رئيسياً.',
-      en: 'Premier real estate brokerage with 180 consultants representing 50+ regional developers.',
+      en: 'Premier real estate brokerage with 180 consultants representing 50+ enterprise developers.',
     },
-    regionalFocus: 'الإمارات ومصر والسعودية',
+    regionalFocus: 'شركات الوساطة العقارية والوكالات الكبرى',
     problem: {
       ar: 'إعلانات وحدات تم بيعها تظل منشورة لأيام، ونزاعات متكررة مع الوسطاء حول توقيت وصحة حساب نسب العمولات والحوافز.',
       en: 'Stale sold listings lingering on portals harming reputation, coupled with monthly commission calculation disputes with external brokers.',
@@ -495,10 +495,10 @@ export const useCasesData: UseCaseItem[] = [
       modelClass: 'Syndication & Ledger Engine',
       latency: '0.7 ثانية',
       throughput: '25,000 تحديث وحدة/يوم',
-      compliance: 'معايير الوسطاء المعتمدين في دبي ومصر',
+      compliance: 'معايير الوسطاء المعتمدين والتراخيص العقارية',
       autonomyLevel: 'مستوى 5',
     },
-    techStack: ['Portal APIs (PropertyFinder, Bayut, Aqarmap)', 'Node.js', 'PostgreSQL', 'Stripe/Paymob', 'Webhooks'],
+    techStack: ['Real Estate Portal APIs', 'Node.js', 'PostgreSQL', 'Stripe/Paymob', 'Webhooks'],
     sampleWorkflow: [
       { ar: '1. حجز الوحدة ودفع العربون في نظام الشركة المركزي', en: '1. Unit marked reserved in central CRM' },
       { ar: '2. إيقاف الإعلانات وتحديث حالة الوحدة على كافة المنصات فوراً', en: '2. Portals updated via API within 60 seconds to prevent double bookings' },
@@ -519,22 +519,22 @@ export const useCasesData: UseCaseItem[] = [
     category: 'Operations',
     categoryAr: 'أتمتة العمليات',
     title: {
-      ar: 'وكيل خدمة العملاء الذكي متعدد الفروع الداعم للهجات الإقليمية والتحويل البشري السلس',
-      en: 'Multi-Branch Enterprise WhatsApp Support with Regional Dialect Understanding',
+      ar: 'وكيل خدمة العملاء الذكي متعدد الفروع الداعم للهجات الطبيعية والتحويل البشري السلس',
+      en: 'Multi-Branch Enterprise WhatsApp Support with Natural Dialect Understanding',
     },
     tagline: {
       ar: 'حل 82% من استفسارات العملاء الروتينية دون أي تدخل بشري مع الحفاظ على تجربة عميل راقية',
       en: 'Resolving 82% of tier-1 inquiries autonomously with warm tone and seamless human handoff',
     },
     summary: {
-      ar: 'مساعد ذكاء اصطناعي متعدد القنوات يفهم لغة الشارع والمصطلحات الدارجة في مصر والسعودية والإمارات، يجيب عن السياسات والشكاوى ويتكامل مع فريق الدعم البشري في الحالات المعقدة.',
-      en: 'Omnichannel AI customer support agent understanding regional colloquials (Egyptian, Najdi, Hijazi, Emirati), handling inquiries, complaints, and ticket routing with high empathy.',
+      ar: 'مساعد ذكاء اصطناعي متعدد القنوات يفهم لغة الشارع والمصطلحات الدارجة ومختلف اللهجات، يجيب عن السياسات والشكاوى ويتكامل مع فريق الدعم البشري في الحالات المعقدة.',
+      en: 'Omnichannel AI customer support agent understanding diverse Arabic dialects and natural conversation, handling inquiries, complaints, and ticket routing with high empathy.',
     },
     clientProfile: {
-      ar: 'مجموعة عيادات تخصصية وتجميل وصيدليات كبرى تضم 35 فرعاً في القاهرة والإسكندرية.',
-      en: 'Specialized cosmetic medical & pharmacy chain with 35 locations in Cairo & Alexandria.',
+      ar: 'مجموعة مراكز تخصصية وتجزئة وصيدليات كبرى تضم 35 فرعاً وموقعاً تشغيلياً.',
+      en: 'Specialized medical & retail pharmacy chain with 35 operational branches.',
     },
-    regionalFocus: 'مصر والخليج',
+    regionalFocus: 'التجزئة، الرعاية الصحية، والمتاجر متعددة الفروع',
     problem: {
       ar: 'تكلفة باهظة لمركز الاتصالات مع معدل دوران موظفين مرتفع، وتأخر الرد في المساء لأكثر من 4 ساعات.',
       en: 'High call center attrition and operational expense, leading to 4-hour ticket backlogs during non-working hours.',
@@ -559,7 +559,7 @@ export const useCasesData: UseCaseItem[] = [
     },
     techStack: ['Gemini 3.8 Flash', 'WhatsApp Cloud API', 'Zendesk/Freshdesk API', 'Node.js', 'Vector DB'],
     sampleWorkflow: [
-      { ar: '1. استلام الرسالة بالعامية المصرية أو الخليجية عبر الواتساب', en: '1. Dialectal customer inquiry received via WhatsApp' },
+      { ar: '1. استلام الرسالة بالعامية أو الفصحى عبر الواتساب', en: '1. Dialectal customer inquiry received via WhatsApp' },
       { ar: '2. فهم القصد بدقة ومطابقة الفرع الأقرب للعميل والأسعار المعتمدة', en: '2. Intent understood, cross-referenced with nearest branch database' },
       { ar: '3. الإجابة الفورية بالمعلومات الدقيقة وروابط الحجز أو الدفع', en: '3. Instant tailored answer provided with booking/payment links' },
       { ar: '4. تصعيد الحالة المعقدة لممثل خدمة العملاء مع ملخص شامل وسياق المشكلة', en: '4. Complex tickets escalated to senior rep with instant AI synopsis' },
@@ -582,18 +582,18 @@ export const useCasesData: UseCaseItem[] = [
       en: 'Hyper-Personalized B2B Outbound Lead Enrichment & Booking Engine',
     },
     tagline: {
-      ar: 'تخصيص رسائل التواصل مع صناع القرار في مصر والخليج ورفع معدل الردود بنسبة 320%',
-      en: 'Tailoring executive outreach across MENA decision-makers with a 320% increase in reply rates',
+      ar: 'تخصيص رسائل التواصل مع كبار صناع القرار ورفع معدل الردود بنسبة 320%',
+      en: 'Tailoring executive outreach across enterprise decision-makers with a 320% increase in reply rates',
     },
     summary: {
       ar: 'منظومة نمو للمؤسسات والشركات الاستشارية والتقنية، تبحث عن الشركات المستهدفة، وتستخرج بيانات المسؤولين التنفيذيين، وتصيغ مقترحات عمل مخصصة لكل شركة وفق تقاريرها وأخبارها الأخيرة.',
       en: 'Autonomous outbound growth pipeline for B2B financial & tech enterprises, enriching company telemetry, identifying C-level stakeholders, and crafting highly researched contextual proposals.',
     },
     clientProfile: {
-      ar: 'بوابة دفع إلكتروني إقليمية وحلول مصرفية تسعى للتعاقد مع كبرى شركات التجزئة في السعودية والإمارات ومصر.',
-      en: 'Regional payment gateway provider expanding enterprise merchant acquisition in KSA, UAE, and Egypt.',
+      ar: 'بوابة دفع إلكتروني وحلول تقنية مصرفية تسعى للتعاقد مع كبرى شركات التجزئة والمنصات الرقمية.',
+      en: 'Enterprise B2B fintech provider expanding high-value corporate merchant acquisition.',
     },
-    regionalFocus: 'الخليج ومصر',
+    regionalFocus: 'الشركات التقنية والمدفوعات والمؤسسات التجارية',
     problem: {
       ar: 'رسائل البريد واللينكد إن التقليدية العامة تلقى تجاهلاً شبه تام بمعدل رد أقل من 2%، وإرهاق فريق المبيعات في البحث اليدوي عن الشركات.',
       en: 'Generic cold outreach yielding <2% response rates with sales representatives wasting hours manually researching potential enterprise prospects.',
@@ -613,7 +613,7 @@ export const useCasesData: UseCaseItem[] = [
       modelClass: 'B2B Research & Enrichment Engine',
       latency: '1.5 ثانية لكل ملف شركة معمق',
       throughput: '5,000 ملف شركة مؤهل/شهر',
-      compliance: 'GDPR + لوائح الخصوصية التجارية بالخليج',
+      compliance: 'GDPR + معايير مكافحة الرسائل المزعجة وحماية البيانات',
       autonomyLevel: 'مستوى 4',
     },
     techStack: ['Gemini 3.8 Flash', 'LinkedIn API Integrations', 'Apollo/Clearbit APIs', 'HubSpot', 'Sendgrid'],

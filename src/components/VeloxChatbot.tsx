@@ -48,8 +48,8 @@ export const VeloxChatbot: React.FC<VeloxChatbotProps> = ({
     id: 'welcome',
     role: 'model',
     content: isAr
-      ? `مرحباً بك في **Velox AI**! 👋\nأنا مساعدك الذكي لاستشارات الأتمتة وأنظمة الذكاء الاصطناعي لفرق العمل في **مصر ودول مجلس التعاون الخليجي**.\n\nيمكنني مساعدتك في:\n- استكشاف فرص الأتمتة لقطاعك (رعاية صحية، لوجستيات، مالية، عقارات)\n- تفاصيل خطة التسليم المضمونة خلال **30 إلى 45 يوماً**\n- الامتثال للسيادة الرقمية (لوائح مصر PDPL، والسعودية NCA، والإمارات)\n\nكيف يمكنني مساعدتك في تسريع نمو أعمالك اليوم؟`
-      : `Welcome to **Velox AI**! 👋\nI am your enterprise solutions consultant for AI automation across **Egypt and the GCC**.\n\nI can assist you with:\n- Scoping high-ROI automations for your industry (Healthcare, Logistics, Fintech, Real Estate)\n- Our guaranteed **30-45 day time-to-value** implementation framework\n- Sovereign compliance (Egypt PDPL, Saudi NCA & ZATCA Phase 2, UAE Data Office)\n\nHow can we accelerate your operations today?`,
+      ? `مرحباً بك في **Velox AI**! 👋\nأنا مساعدك الذكي لاستشارات الأتمتة وأنظمة الذكاء الاصطناعي المؤسسية.\n\nيمكنني مساعدتك في:\n- استكشاف فرص الأتمتة لقطاعك (تصنيع، تجارة إلكترونية، رعاية صحية، لوجستيات، مالية، عقارات)\n- تفاصيل خطة التسليم المضمونة خلال **30 إلى 45 يوماً**\n- الامتثال لأعلى معايير السيادة الرقمية وأمن البيانات\n\nكيف يمكنني مساعدتك في تسريع نمو أعمالك اليوم؟`
+      : `Welcome to **Velox AI**! 👋\nI am your enterprise solutions consultant for AI automation and autonomous workflows.\n\nI can assist you with:\n- Scoping high-ROI automations for your industry (Manufacturing, E-commerce, Healthcare, Logistics, Fintech, Real Estate)\n- Our guaranteed **30-45 day time-to-value** implementation framework\n- Sovereign compliance, enterprise privacy, and zero data leakage\n\nHow can we accelerate your operations today?`,
     timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
   };
 
@@ -172,13 +172,13 @@ export const VeloxChatbot: React.FC<VeloxChatbotProps> = ({
     ? [
         'كيف تساعد فيلوكس في أتمتة الواتساب للقطاع العقاري؟',
         'ما هي تفاصيل خطة التسليم خلال 30-45 يوماً؟',
-        'كيف نربط الفاتورة الإلكترونية مع ZATCA والضرائب؟',
+        'كيف تدعمون أنظمة الفاتورة الإلكترونية والضرائب؟',
         'أريد طلب تدقيق أتمتة مجاني لشركتي',
       ]
     : [
         'How does Velox automate WhatsApp for luxury real estate?',
         'What does the 30-45 day delivery guarantee include?',
-        'How do you integrate with ZATCA Phase 2 & Egyptian Tax Authority?',
+        'How do you integrate with enterprise e-invoicing & tax systems?',
         'I want to request a free automation audit',
       ];
 

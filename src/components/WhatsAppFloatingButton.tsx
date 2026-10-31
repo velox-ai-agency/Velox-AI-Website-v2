@@ -26,10 +26,10 @@ export const WhatsAppFloatingButton: React.FC<WhatsAppFloatingButtonProps> = ({ 
         : 'Hello, I would like to inquire about operations automation and ERP integrations.',
     },
     {
-      label: isAr ? 'حلول الفاتورة الإلكترونية (ZATCA / مصر)' : 'E-Invoicing (ZATCA & ETA)',
+      label: isAr ? 'حلول الفاتورة الإلكترونية والمطابقة الضريبية' : 'Enterprise E-Invoicing & Fiscal Sync',
       text: isAr
         ? 'مرحباً، نرغب في ربط منظومة الفاتورة الإلكترونية وإلغاء أخطاء المطابقة.'
-        : 'Hello, we are interested in your ZATCA Phase 2 / Egyptian Tax Authority e-invoicing automation.',
+        : 'Hello, we are interested in your enterprise e-invoicing and fiscal tax integration automation.',
     },
     {
       label: isAr ? 'التحدث مع مهندس حلول متخصص الآن' : 'Speak with a Solutions Architect',
@@ -128,7 +128,7 @@ export const WhatsAppFloatingButton: React.FC<WhatsAppFloatingButtonProps> = ({ 
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="relative group p-4 rounded-full bg-gradient-to-tr from-[#128C7E] to-[#25D366] text-white shadow-[0_0_25px_rgba(37,211,102,0.4)] hover:shadow-[0_0_35px_rgba(37,211,102,0.6)] transform hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+          className="relative group p-4 rounded-full bg-gradient-to-tr from-[#128C7E] to-[#25D366] text-white shadow-[0_0_25px_rgba(37,211,102,0.4)] hover:shadow-[0_0_35px_rgba(37,211,102,0.6)] transform hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer animate-float"
           aria-label="Open WhatsApp conversation"
         >
           <MessageCircle className="w-7 h-7 text-white fill-white/20" />

@@ -33,7 +33,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
   const [formData, setFormData] = useState({
     companyName: prefillData?.companyName || '',
     industry: prefillData?.industry || '',
-    country: isAr ? 'مصر' : 'Egypt',
+    country: '',
     teamSize: '10-50',
     bottleneck: prefillData?.bottleneck || '',
     targetMetric: '',
@@ -55,8 +55,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
       title: isAr
         ? 'طلب تدقيق أتمتة مجاني | تواصل مع فيلوكس للذكاء الاصطناعي'
         : 'Request a Free Automation Audit | Contact Velox AI',
-      description: 'Schedule your comprehensive enterprise AI automation diagnosis for operations in Egypt and the GCC.',
-      keywords: 'AI automation Egypt, AI chatbot GCC, automation audit, contact Velox AI',
+      description: 'Schedule your comprehensive enterprise AI automation feasibility diagnosis and roadmap.',
+      keywords: 'enterprise AI automation, automation audit, autonomous workflows, contact Velox AI',
     });
   }, [language, isAr]);
 
@@ -241,12 +241,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language, prefillData 
                         onChange={(e) => handleChange('country', e.target.value)}
                         className="w-full bg-[#0a1220] border border-cyan-500/20 focus:border-[#00d2ff] rounded-xl py-3 px-4 text-sm text-white focus:outline-none cursor-pointer"
                       >
-                        <option value="Egypt">{isAr ? 'مصر' : 'Egypt'}</option>
-                        <option value="Saudi Arabia">{isAr ? 'المملكة العربية السعودية' : 'Saudi Arabia'}</option>
-                        <option value="UAE">{isAr ? 'الإمارات العربية المتحدة' : 'United Arab Emirates'}</option>
-                        <option value="Qatar">{isAr ? 'قطر' : 'Qatar'}</option>
-                        <option value="Kuwait">{isAr ? 'الكويت' : 'Kuwait'}</option>
-                        <option value="Other">{isAr ? 'دولة أخرى' : 'Other'}</option>
+                        <option value="Global">{isAr ? 'عمليات دولية / متعددة الأسواق' : 'Global / Multi-National Operations'}</option>
+                        <option value="Regional">{isAr ? 'عمليات إقليمية كبرى' : 'Regional Enterprise Markets'}</option>
+                        <option value="Domestic">{isAr ? 'سوق محلي رئيسي' : 'Single Domestic Enterprise'}</option>
+                        <option value="Other">{isAr ? 'نطاق آخر' : 'Other'}</option>
                       </select>
                     </div>
 

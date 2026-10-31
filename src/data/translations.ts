@@ -54,19 +54,6 @@ export interface TranslationContent {
     growthTitle: string;
     growthDesc: string;
   };
-  trustedBySection: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    sectors: {
-      all: string;
-      manufacturing: string;
-      ecommerce: string;
-      finance: string;
-    };
-    statsSummary: string;
-    verifiedBadge: string;
-  };
   successStories: {
     kicker: string;
     title: string;
@@ -140,6 +127,33 @@ export interface TranslationContent {
     readArticle: string;
     minRead: string;
   };
+  newsletter: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    placeholder: string;
+    ctaButton: string;
+    submitting: string;
+    interestsLabel: string;
+    interests: {
+      all: string;
+      manufacturing: string;
+      ecommerce: string;
+      finance: string;
+      healthcare: string;
+      realestate: string;
+    };
+    frequencyLabel: string;
+    frequencyBiweekly: string;
+    frequencyInstant: string;
+    privacyNote: string;
+    successTitle: string;
+    successMessage: string;
+    alreadySubscribed: string;
+    changeEmail: string;
+    freeAuditPrompt: string;
+    requestAuditBtn: string;
+  };
   contact: {
     badge: string;
     title: string;
@@ -175,13 +189,13 @@ export const translations: Record<Language, TranslationContent> = {
       about: 'عن فيلوكس',
       contact: 'تواصل معنا',
       requestAudit: 'اطلب تدقيق أتمتة مجاني',
-      tagline: 'مساعدو ذكاء اصطناعي لفرق العمل في مصر والخليج',
+      tagline: 'مساعدو ذكاء اصطناعي ونظم أتمتة لفرق العمل والشركات',
     },
     hero: {
       badge: 'الجيل القادم من أنظمة الذكاء الاصطناعي المؤسسي',
       titleLine1: 'مساعدو ذكاء اصطناعي ونظم أتمتة',
       titleHighlight: 'لفرق العمل الرائدة',
-      titleLine2: 'في مصر ودول الخليج العربي',
+      titleLine2: 'للمؤسسات والشركات الكبرى',
       subtitle: 'نصمم وننشر وكلاء ذكاء اصطناعي مخصصين يتكاملون مباشرة مع أنظمة شركتك، لتحويل العمليات اليدوية المعقدة إلى سير عمل فوري وذاتي خلال 30 إلى 45 يوماً.',
       primaryCta: 'اطلب تدقيق أتمتة مجاني',
       secondaryCta: 'استكشف حالات الاستخدام الـ 10',
@@ -189,7 +203,7 @@ export const translations: Record<Language, TranslationContent> = {
       floatingStat1Val: '+10,000,000',
       floatingStat2Label: 'متوسط العائد على الاستثمار',
       floatingStat2Val: '4.8x ROI',
-      trustedBy: 'تثق بنا كبرى المؤسسات والشركات في القاهرة، الرياض، ودبي',
+      trustedBy: 'تثق بنا كبرى المؤسسات والشركات الصناعية والمالية الرائدة',
       sliderItems: [
         {
           title: 'وكيل أتمتة العمليات الطبية والتأمين',
@@ -206,13 +220,13 @@ export const translations: Record<Language, TranslationContent> = {
         {
           title: 'محرك الفوترة والامتثال الضريبي (الفاتورة الإلكترونية)',
           category: 'الخدمات المالية',
-          description: 'تطابق فوري مع منظومة الفاتورة الإلكترونية المصرية ومرحلة الربط مع هيئة الزكاة والضريبة والجمارك (ZATCA).',
+          description: 'تطابق فوري مع منظومات الفاتورة الإلكترونية المعتمدة وبوابات التحصيل والربط المالي.',
           metric: 'صفر أخطاء مطابقة ضريبية',
         },
         {
           title: 'مساعد المبيعات العقارية الفورية لكبار العملاء',
           category: 'العقارات',
-          description: 'تأهيل المشترين، فرز الميزانيات، وحجز الجولات الافتراضية عبر الواتساب في دبي والقاهرة الجديدة.',
+          description: 'تأهيل المشترين، فرز الميزانيات، وحجز الجولات الافتراضية عبر الواتساب على مدار الساعة.',
           metric: 'مضاعفة معدل إغلاق الصفقات 3x',
         },
       ],
@@ -245,8 +259,8 @@ export const translations: Record<Language, TranslationContent> = {
     },
     services: {
       badge: 'مجالات التميز الهندسي',
-      title: 'حلول ذكاء اصطناعي مصممة خصيصاً للتوسع الإقليمي',
-      subtitle: 'نجمع بين أحدث نماذج اللغة الكبيرة ونظم الوكلاء المستقلين مع بنية تحتية آمنة متوافقة مع لوائح مصر ودول مجلس التعاون.',
+      title: 'حلول ذكاء اصطناعي مصممة خصيصاً للتوسع والنمو',
+      subtitle: 'نجمع بين أحدث نماذج اللغة الكبيرة ونظم الوكلاء المستقلين مع بنية تحتية آمنة ومعتمدة للمؤسسات الكبرى.',
       viewAll: 'عرض كافة التفاصيل الفنية',
       exploreService: 'اكتشف البنية التحتية',
       deliveryTime: 'الجدول الزمني للتسليم: 30 إلى 45 يوماً',
@@ -255,25 +269,12 @@ export const translations: Record<Language, TranslationContent> = {
       customSystemsTitle: 'أنظمة الذكاء الاصطناعي المخصصة (Custom Systems)',
       customSystemsDesc: 'بناء وكلاء ومساعدين ذكيين مدربين بدقة على وثائق وسياسات شركتك الخاصة مع الحفاظ التام على سرية البيانات وسيادة المعلومات المحلية.',
       growthTitle: 'محركات النمو وجذب العملاء (Growth & Lead Gen)',
-      growthDesc: 'نظم استقطاب وتأهيل العملاء المحتملين آلياً عبر القنوات المفضلة في المنطقة كواتساب ولينكد إن، مع صياغة رسائل موجهة واستجابة فورية 24/7.',
-    },
-    trustedBySection: {
-      kicker: 'موثوقية مؤسسية مثبتة',
-      title: 'موثوق به من رواد الصناعة وكبرى الشركات',
-      subtitle: 'نمكن قطاعات التصنيع، التجارة الإلكترونية، والخدمات المالية في مصر والخليج من التشغيل الذاتي بأعلى معايير الدقة والأمان.',
-      sectors: {
-        all: 'كافة القطاعات',
-        manufacturing: 'التصنيع والإنتاج',
-        ecommerce: 'التجارة الإلكترونية والتجزئة',
-        finance: 'الخدمات المالية والمدفوعات',
-      },
-      statsSummary: 'أكثر من 500 منظومة أتمتة قيد التشغيل الفعلي في خطوط الإنتاج والمنصات الرقمية',
-      verifiedBadge: 'أنظمة معتمدة للتشغيل المؤسسي',
+      growthDesc: 'نظم استقطاب وتأهيل العملاء المحتملين آلياً عبر القنوات المفضلة كواتساب ولينكد إن، مع صياغة رسائل موجهة واستجابة فورية 24/7.',
     },
     successStories: {
       kicker: 'قصص نجاح مثبتة بالأرقام',
       title: 'نتائج حقيقية لأتمتة العمليات مع شركائنا',
-      subtitle: 'تعرف على كيفية انتقال كبرى الشركات في مصر والخليج من هدر الوقت اليدوي إلى منظومات ذكاء اصطناعي ذاتية التشغيل حققت عوائد استثمارية قياسية.',
+      subtitle: 'تعرف على كيفية انتقال كبرى الشركات من هدر الوقت اليدوي إلى منظومات ذكاء اصطناعي ذاتية التشغيل حققت عوائد استثمارية قياسية.',
       verifiedResults: 'نتائج تشغيلية مدققة وموثقة',
       viewCaseStudy: 'استكشف دراسة الحالة الكاملة',
       requestSimilar: 'احسب العائد التشغيلي لمؤسستك',
@@ -331,17 +332,44 @@ export const translations: Record<Language, TranslationContent> = {
     },
     about: {
       badge: 'من نحن ورؤيتنا',
-      title: 'الهندسة الدقيقة تلتقي مع واقع الأعمال في الشرق الأوسط',
-      mission: 'تأسست فيلوكس للذكاء الاصطناعي (Velox AI) برؤية واضحة: سد الفجوة بين الابتكارات العالمية في الذكاء الاصطناعي والاحتياجات التشغيلية الحقيقية لشركات المنطقة في مصر ودول مجلس التعاون الخليجي.',
+      title: 'الهندسة الدقيقة تلتقي مع أعلى معايير الأعمال المؤسسية',
+      mission: 'تأسست فيلوكس للذكاء الاصطناعي (Velox AI) برؤية واضحة: سد الفجوة بين أحدث ابتكارات الذكاء الاصطناعي العالمية والاحتياجات التشغيلية الحقيقية للمؤسسات الكبرى والشركات سريعة النمو.',
       philosophyTitle: 'مبادئنا الهندسية',
       philosophyDesc: 'لا نقدم حلولاً جاهزة معلبة أو شات بوت سطحي، بل نبني أنظمة ذكاء اصطناعي مؤسسية متكاملة تقيس نجاحها بالساعات الموفرة والأرباح المحققة.',
     },
     blog: {
       badge: 'مركز المعرفة والأبحاث',
-      title: 'رؤى متعمقة في الذكاء الاصطناعي المؤسسي الإقليمي',
-      subtitle: 'مقالات وأدلة عملية لقادة الأعمال والمدراء التنفيذيين في مصر والخليج.',
+      title: 'رؤى متعمقة في الذكاء الاصطناعي المؤسسي والعمليات',
+      subtitle: 'مقالات وأدلة عملية لقادة الأعمال والمدراء التنفيذيين وصناع القرار.',
       readArticle: 'قراءة التحليل بالكامل',
       minRead: 'دقائق قراءة',
+    },
+    newsletter: {
+      kicker: 'النشرة الهندسية المتخصصة',
+      title: 'كن أول من يطّلع على دراسات حالات الأتمتة الجديدة',
+      subtitle: 'اشترك لتصلك تحليلات حصرية ومعماريات برمجية مطبقة في كبرى الشركات والمؤسسات الرائدة، مع حسابات دقيقة للعائد الاستثماري والساعات الموفرة شهرياً.',
+      placeholder: 'أدخل بريدك الإلكتروني المؤسسي (مثال: name@company.com)',
+      ctaButton: 'اشترك الآن في النشرة',
+      submitting: 'جاري تسجيل الاشتراك...',
+      interestsLabel: 'حدد مجالات اهتمام مؤسستك:',
+      interests: {
+        all: 'كافة القطاعات',
+        manufacturing: 'التصنيع وسلاسل الإمداد',
+        ecommerce: 'التجارة الإلكترونية والتجزئة',
+        finance: 'الخدمات المالية والفواتير الإلكترونية',
+        healthcare: 'الرعاية الصحية والتأمين',
+        realestate: 'العقارات والاستثمار الفاخر',
+      },
+      frequencyLabel: 'تكرار النشرة:',
+      frequencyBiweekly: 'نشرة نصف شهرية متعمقة (دراسات حالة حصرية)',
+      frequencyInstant: 'تنبيه فوري عند نشر أي دراسة حالة جديدة',
+      privacyNote: 'نحترم خصوصية بياناتك التزاماً بأعلى معايير حماية البيانات وسيادة المعلومات. صفر رسائل مزعجة، وإلغاء الاشتراك بنقرة واحدة.',
+      successTitle: 'تم اشتراكك بنجاح في نشرة فيلوكس!',
+      successMessage: 'أهلاً بك ضمن نخبة قادة الأتمتة المؤسسية. ستصلك أحدث دراسات الحالات والمعماريات الهندسية مباشرة إلى بريدك الإلكتروني.',
+      alreadySubscribed: 'أنت مسجل بالفعل في نشرتنا الإخبارية. تم تحديث تفضيلاتك وقطاعات اهتمامك بنجاح!',
+      changeEmail: 'تغيير البريد أو تعديل التفضيلات',
+      freeAuditPrompt: 'هل ترغب في دراسة جدوى مخصصة لعمليات شركتك الآن؟',
+      requestAuditBtn: 'اطلب تدقيق أتمتة مجاني لمؤسستك',
     },
     contact: {
       badge: 'ابدأ رحلة التحول اليوم',
@@ -359,7 +387,7 @@ export const translations: Record<Language, TranslationContent> = {
       successDesc: 'سيتواصل معك مهندس حلول متخصص من فيلوكس لمناقشة الخطة الهندسية خلال أقل من 24 ساعة.',
     },
     footer: {
-      description: 'فيلوكس للذكاء الاصطناعي (Velox AI) — وكالة أتمتة الذكاء الاصطناعي الرائدة في مصر والخليج. نطور مساعدين ومنظومات ذكية تدفع كفاءة الشركات إلى أقصى طاقاتها.',
+      description: 'فيلوكس للذكاء الاصطناعي (Velox AI) — وكالة رائدة في أتمتة الذكاء الاصطناعي المؤسسي. نطور وكلاء ومنظومات ذكية تدفع كفاءة الشركات إلى أقصى طاقاتها.',
       quickLinks: 'روابط سريعة',
       legal: 'البيانات القانونية والامتثال',
       privacy: 'سياسة الخصوصية وسيادة البيانات',
@@ -376,13 +404,13 @@ export const translations: Record<Language, TranslationContent> = {
       about: 'About Velox',
       contact: 'Contact',
       requestAudit: 'Request Free Audit',
-      tagline: 'AI assistants for teams in Egypt and the GCC',
+      tagline: 'Enterprise AI assistants and autonomous workflows',
     },
     hero: {
       badge: 'Next-Generation Enterprise AI Systems',
       titleLine1: 'AI Assistants & Automation Systems',
       titleHighlight: 'Built for High-Growth Teams',
-      titleLine2: 'in Egypt & the GCC',
+      titleLine2: 'for Enterprise Scale',
       subtitle: 'We engineer and deploy custom autonomous AI agents that integrate directly into your core systems, turning repetitive operational bottlenecks into autonomous workflows in 30 to 45 days.',
       primaryCta: 'Request a Free Automation Audit',
       secondaryCta: 'Explore 10 Proven Use Cases',
@@ -390,7 +418,7 @@ export const translations: Record<Language, TranslationContent> = {
       floatingStat1Val: '+10,000,000',
       floatingStat2Label: 'Average Client ROI',
       floatingStat2Val: '4.8x ROI',
-      trustedBy: 'Trusted by enterprise teams across Cairo, Riyadh, and Dubai',
+      trustedBy: 'Trusted by enterprise operations, logistics, and finance teams',
       sliderItems: [
         {
           title: 'Healthcare Triage & Pre-Auth Agent',
@@ -405,9 +433,9 @@ export const translations: Record<Language, TranslationContent> = {
           metric: '140+ Hours Saved Weekly',
         },
         {
-          title: 'ZATCA & ETA E-Invoicing Engine',
+          title: 'Enterprise Automated E-Invoicing Engine',
           category: 'Financial Services',
-          description: 'Seamless integration with Egyptian Tax Authority & Saudi ZATCA Phase 2 compliance pipelines.',
+          description: 'Seamless integration with modern enterprise tax platforms, ERPs, and compliance pipelines.',
           metric: 'Zero Invoice Discrepancy Errors',
         },
         {
@@ -420,7 +448,7 @@ export const translations: Record<Language, TranslationContent> = {
     },
     proofPoints: {
       title: 'Engineering Rigor Backed by Tangible Metrics',
-      subtitle: 'Battle-tested across enterprise environments throughout the MENA region',
+      subtitle: 'Battle-tested across mission-critical enterprise environments',
       stats: [
         {
           val: '+500',
@@ -446,8 +474,8 @@ export const translations: Record<Language, TranslationContent> = {
     },
     services: {
       badge: 'Core Competencies',
-      title: 'Engineered for Enterprise Scale Across the Middle East',
-      subtitle: 'We combine sovereign-compliant infrastructure, advanced LLMs, and agentic autonomy with deep regional business context.',
+      title: 'Engineered for Enterprise Scale & Autonomous Efficiency',
+      subtitle: 'We combine sovereign-compliant infrastructure, advanced LLMs, and agentic autonomy with deep enterprise systems integration.',
       viewAll: 'View Technical Specifications',
       exploreService: 'Explore Architecture',
       deliveryTime: 'Deployment Timeline: 30 to 45 Days',
@@ -458,23 +486,10 @@ export const translations: Record<Language, TranslationContent> = {
       growthTitle: 'Growth & Lead Generation',
       growthDesc: 'Automated omnichannel customer acquisition, intelligent lead qualification on WhatsApp & LinkedIn, and 24/7 real-time buyer engagement.',
     },
-    trustedBySection: {
-      kicker: 'PROVEN ENTERPRISE RELIABILITY',
-      title: 'Trusted by Industry Leaders Across Strategic Sectors',
-      subtitle: 'Powering autonomous operations, real-time telemetry, and resilient agentic workflows for enterprise leaders in Manufacturing, E-commerce, and Finance.',
-      sectors: {
-        all: 'All Sectors',
-        manufacturing: 'Manufacturing',
-        ecommerce: 'E-commerce & Retail',
-        finance: 'Finance & FinTech',
-      },
-      statsSummary: '500+ autonomous pipelines active across industrial lines, retail clouds, and banking networks',
-      verifiedBadge: 'Production-Grade Enterprise Certified',
-    },
     successStories: {
       kicker: 'PROVEN CLIENT IMPACT',
       title: 'Measurable Enterprise Outcomes & Client Stories',
-      subtitle: 'See how leading enterprises in Egypt and the GCC transitioned from manual operational bottlenecks to high-velocity autonomous agents with verifiable ROI.',
+      subtitle: 'See how leading enterprises transitioned from manual operational bottlenecks to high-velocity autonomous agents with verifiable ROI.',
       verifiedResults: 'Audited Operational Results',
       viewCaseStudy: 'Explore Full Architecture',
       requestSimilar: 'Calculate Your Projected ROI',
@@ -532,17 +547,44 @@ export const translations: Record<Language, TranslationContent> = {
     },
     about: {
       badge: 'Who We Are',
-      title: 'Precision Engineering Meets Middle East Business Dynamics',
-      mission: 'Velox AI was founded with a single mission: bridging the gap between frontier AI technology and the practical operational realities of enterprises in Egypt and the GCC.',
+      title: 'Precision Engineering Meets High-Growth Business Dynamics',
+      mission: 'Velox AI was founded with a single mission: bridging the gap between frontier AI technology and the practical operational realities of modern high-growth enterprises.',
       philosophyTitle: 'Our Engineering Philosophy',
       philosophyDesc: 'We reject generic wrappers and brittle chatbots. We build resilient, sovereign-ready AI systems measured strictly by time saved and revenue unlocked.',
     },
     blog: {
       badge: 'Knowledge Hub',
-      title: 'Enterprise AI Strategy for Egypt & GCC',
-      subtitle: 'Actionable research and executive playbooks on deploying AI in the MENA market.',
+      title: 'Enterprise AI Strategy & Operational Blueprints',
+      subtitle: 'Actionable research and executive playbooks on deploying autonomous AI in enterprise operations.',
       readArticle: 'Read Full Analysis',
       minRead: 'min read',
+    },
+    newsletter: {
+      kicker: 'ENGINEERING & CASE STUDY BRIEFING',
+      title: 'Get New AI Automation Case Studies in Your Inbox',
+      subtitle: 'Join enterprise technology and operations leaders worldwide. Receive verifiable architecture breakdowns, ROI benchmarks, and lessons learned from production agent deployments.',
+      placeholder: 'Enter your enterprise work email (e.g. name@company.com)',
+      ctaButton: 'Subscribe to Case Studies',
+      submitting: 'Registering Subscription...',
+      interestsLabel: 'Select Your Industry Focus:',
+      interests: {
+        all: 'All Sectors',
+        manufacturing: 'Manufacturing & SCADA',
+        ecommerce: 'E-commerce & Fulfillment',
+        finance: 'Finance, Tax & Invoicing',
+        healthcare: 'Healthcare & Insurance',
+        realestate: 'Luxury Real Estate',
+      },
+      frequencyLabel: 'Alert Frequency:',
+      frequencyBiweekly: 'Bi-weekly Executive Digest (Deep Case Studies)',
+      frequencyInstant: 'Instant Alert on New Case Study Release',
+      privacyNote: 'Strictly zero spam. Full compliance with international enterprise data privacy regulations. One-click unsubscribe anytime.',
+      successTitle: 'Subscription Confirmed!',
+      successMessage: 'Welcome to the Velox AI executive briefing circle. You will receive our newest engineering case studies and ROI blueprints directly.',
+      alreadySubscribed: 'You are already registered! Your sector focus and alert preferences have been successfully updated.',
+      changeEmail: 'Change email or update preferences',
+      freeAuditPrompt: 'Need a customized operational assessment for your organization?',
+      requestAuditBtn: 'Request Free Automation Audit',
     },
     contact: {
       badge: 'Accelerate Your Operations',
@@ -560,7 +602,7 @@ export const translations: Record<Language, TranslationContent> = {
       successDesc: 'A senior solutions architect from Velox AI will review your submission and reach out within 24 hours.',
     },
     footer: {
-      description: 'Velox AI (veloxai.work) — The premier AI Automation Agency for Egypt & the GCC. Engineering autonomous AI agents that drive enterprise efficiency.',
+      description: 'Velox AI (veloxai.work) — Premier Enterprise AI Automation Agency. Engineering autonomous AI agents that drive operational efficiency.',
       quickLinks: 'Quick Links',
       legal: 'Legal & Compliance',
       privacy: 'Data Sovereignty & Privacy Policy',

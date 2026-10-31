@@ -58,8 +58,8 @@ export const UseCasesPage: React.FC<UseCasesPageProps> = ({
       title: isAr
         ? 'معرض حالات الاستخدام المنفذة | 10 منظومات ذكاء اصطناعي موثقة | فيلوكس'
         : 'Enterprise AI Use Cases | 10 Verified Autonomous Systems | Velox AI',
-      description: 'Explore verified enterprise AI implementations across Healthcare, Logistics, Finance, and Real Estate in Egypt and the GCC.',
-      keywords: 'AI use cases Egypt, Healthcare AI GCC, ZATCA e-invoicing automation, Real Estate WhatsApp AI agent',
+      description: 'Explore verified enterprise AI implementations across Healthcare, Logistics, Finance, and Real Estate.',
+      keywords: 'enterprise AI use cases, Healthcare AI, automated e-invoicing, Real Estate WhatsApp AI agent, autonomous workflows',
     });
   }, [language, isAr]);
 

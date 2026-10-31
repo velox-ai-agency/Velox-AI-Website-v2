@@ -88,20 +88,25 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           {servicesData.map((service) => (
             <div
               key={service.id}
-              className="group relative rounded-3xl bg-[var(--theme-bg-card)] border border-[var(--theme-border)] p-8 transition-all duration-300 hover:shadow-2xl flex flex-col justify-between backdrop-blur-md"
+              className="group relative rounded-3xl bg-[var(--theme-bg-card)] border border-[var(--theme-border)] p-8 card-lift flex flex-col justify-between backdrop-blur-md overflow-hidden"
             >
+              {/* Subtle top edge glow beam on hover */}
+              <div 
+                className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--theme-accent)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" 
+              />
+
               <div>
                 
                 {/* Icon & Timeline Badge */}
                 <div className="flex items-center justify-between mb-6">
                   <div 
-                    className="w-14 h-14 rounded-2xl border border-[var(--theme-border)] flex items-center justify-center group-hover:scale-105 transition-all"
+                    className="w-14 h-14 rounded-2xl border border-[var(--theme-border)] group-hover:border-[var(--theme-accent)] flex items-center justify-center group-hover:scale-105 group-hover:rotate-1 transition-all duration-300 shadow-sm"
                     style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)' }}
                   >
                     {getIcon(service.iconName)}
                   </div>
                   <span 
-                    className="text-[11px] font-mono px-2.5 py-1 rounded-full border border-[var(--theme-border)]"
+                    className="text-[11px] font-mono px-2.5 py-1 rounded-full border border-[var(--theme-border)] group-hover:border-[var(--theme-accent)] transition-colors"
                     style={{
                       color: 'var(--theme-accent)',
                       backgroundColor: 'rgba(255, 255, 255, 0.03)',

@@ -66,12 +66,12 @@ export const AiAuditSection: React.FC<AiAuditSectionProps> = ({ language, onBook
 
   const loadingSteps = isAr ? [
     'تحليل الاختناقات التشغيلية وسياق القطاع...',
-    'مطابقة لوائح الامتثال الإقليمية (مصر والخليج)...',
+    'مطابقة لوائح الامتثال وسيادة البيانات المؤسسية...',
     'صياغة بنية الوكلاء الذكية المخصصة...',
     'حساب العائد الاستثماري المتوقع وجدول الـ 45 يوماً...',
   ] : [
     'Diagnosing operational bottlenecks and industry telemetry...',
-    'Benchmarking regional compliance matrices (Egypt PDPL & Saudi NCA)...',
+    'Benchmarking enterprise compliance and data sovereignty standards...',
     'Architecting autonomous agent workflows...',
     'Synthesizing ROI projections and 45-day deployment roadmap...',
   ];

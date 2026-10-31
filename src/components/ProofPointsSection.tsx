@@ -35,13 +35,15 @@ export const ProofPointsSection: React.FC<ProofPointsSectionProps> = ({ language
           {t.stats.map((stat, idx) => (
             <div
               key={idx}
-              className="group relative rounded-2xl bg-[var(--theme-bg-card)] border border-[var(--theme-border)] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 backdrop-blur-md"
-              style={{
-                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.2)',
-              }}
+              className="group relative rounded-2xl bg-[var(--theme-bg-card)] border border-[var(--theme-border)] p-6 sm:p-8 card-lift backdrop-blur-md overflow-hidden cursor-default"
             >
+              {/* Subtle top edge glow beam on hover */}
               <div 
-                className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all border border-[var(--theme-border)]"
+                className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--theme-accent)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" 
+              />
+
+              <div 
+                className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-1 transition-transform duration-300 border border-[var(--theme-border)] group-hover:border-[var(--theme-accent)] shadow-sm"
                 style={{
                   backgroundColor: 'rgba(255, 255, 255, 0.04)',
                 }}
@@ -50,7 +52,7 @@ export const ProofPointsSection: React.FC<ProofPointsSectionProps> = ({ language
               </div>
 
               <div 
-                className="text-3xl sm:text-4xl font-black tracking-tight text-[var(--theme-text-title)] mb-2 font-mono transition-colors"
+                className="text-3xl sm:text-4xl font-black tracking-tight text-[var(--theme-text-title)] group-hover:text-[var(--theme-accent)] mb-2 font-mono transition-colors duration-300"
               >
                 {stat.val}
               </div>
@@ -64,7 +66,7 @@ export const ProofPointsSection: React.FC<ProofPointsSectionProps> = ({ language
               </p>
 
               <div 
-                className="absolute top-0 right-0 w-24 h-24 rounded-tr-2xl pointer-events-none opacity-20"
+                className="absolute top-0 right-0 w-24 h-24 rounded-tr-2xl pointer-events-none opacity-20 group-hover:opacity-40 transition-opacity duration-300"
                 style={{
                   background: `radial-gradient(circle at top right, var(--theme-accent) 0%, transparent 70%)`,
                 }}

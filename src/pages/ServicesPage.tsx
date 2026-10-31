@@ -52,7 +52,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         ? `${activeService.title.ar} | خدمات فيلوكس للذكاء الاصطناعي`
         : `${activeService.title.en} | Velox AI Services`,
       description: activeService.overview[language],
-      keywords: 'AI automation Egypt, AI chatbot GCC, automation agency Middle East, Operations Automation, Custom Systems, Growth Lead Generation',
+      keywords: 'AI automation agency, enterprise AI systems, operations automation, custom AI agents, autonomous workflows',
     });
   }, [activeService, language, isAr]);
 

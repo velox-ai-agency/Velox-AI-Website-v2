@@ -48,10 +48,10 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
 
   return (
     <section className="relative min-h-[92vh] flex items-center justify-center pt-8 pb-20 overflow-hidden bg-[var(--theme-bg-main)] transition-colors duration-300">
-      {/* Subtle luxury ambient lighting */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-[var(--theme-accent)] opacity-10 rounded-full blur-[160px] pointer-events-none"></div>
-      <div className="absolute top-1/3 -left-40 w-[450px] h-[450px] bg-[var(--theme-accent)] opacity-5 rounded-full blur-[140px] pointer-events-none"></div>
-      <div className="absolute bottom-10 -right-40 w-[450px] h-[450px] bg-[var(--theme-accent)] opacity-5 rounded-full blur-[140px] pointer-events-none"></div>
+      {/* Subtle luxury ambient lighting with organic drift */}
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-[var(--theme-accent)] opacity-10 rounded-full blur-[160px] pointer-events-none animate-ambient-drift"></div>
+      <div className="absolute top-1/3 -left-40 w-[450px] h-[450px] bg-[var(--theme-accent)] opacity-5 rounded-full blur-[140px] pointer-events-none animate-ambient-drift" style={{ animationDelay: '3s' }}></div>
+      <div className="absolute bottom-10 -right-40 w-[450px] h-[450px] bg-[var(--theme-accent)] opacity-5 rounded-full blur-[140px] pointer-events-none animate-ambient-drift" style={{ animationDelay: '6s' }}></div>
 
       {/* Grid Pattern */}
       <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
@@ -67,7 +67,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
             </span>
             <span className="opacity-30">|</span>
             <span className="text-[11px] opacity-75 font-mono hidden sm:inline-block">
-              {isAr ? 'مصر ودول مجلس التعاون' : 'Egypt & GCC'}
+              {isAr ? 'أنظمة مؤسسية معتمدة' : 'Enterprise Certified'}
             </span>
           </div>
         </div>
@@ -164,10 +164,11 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                 </div>
               </div>
 
-              {/* Slide Content — min-height reserves space so the card does not
-                  resize between slides (CLS). */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center min-h-[230px] sm:min-h-[210px] md:min-h-[170px]">
-                
+              {/* Slide Content with Fluid Entrance Transition */}
+              <div 
+                key={activeSlide}
+                className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center transition-all duration-500 ease-out animate-in fade-in slide-in-from-bottom-2"
+              >
                 <div className="md:col-span-8 space-y-3">
                   <div 
                     className="inline-block px-2.5 py-1 rounded-md text-xs font-semibold font-mono"
@@ -190,7 +191,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                 </div>
 
                 <div className="md:col-span-4 flex flex-col justify-center items-start md:items-end">
-                  <div className="p-4 rounded-2xl bg-[var(--theme-bg-main)]/60 border border-[var(--theme-border)] shadow-lg w-full text-left md:text-right">
+                  <div className="p-4 rounded-2xl bg-[var(--theme-bg-main)]/60 border border-[var(--theme-border)] shadow-lg w-full text-left md:text-right group-hover:border-[var(--theme-accent)] transition-colors">
                     <span className="block text-[11px] uppercase tracking-wider text-[var(--theme-text-body)] opacity-70 mb-1">
                       {isAr ? 'الأثر التشغيلي المحقق' : 'Verified Operational Impact'}
                     </span>
@@ -211,12 +212,11 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                   <button
                     key={i}
                     onClick={() => setActiveSlide(i)}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      i === activeSlide ? 'w-8' : 'w-2 bg-white/20 hover:bg-white/40'
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      i === activeSlide ? 'w-8 shadow-[0_0_10px_var(--theme-accent)]' : 'w-2 bg-white/20 hover:bg-white/40'
                     }`}
                     style={i === activeSlide ? { backgroundColor: 'var(--theme-accent)' } : {}}
-                    aria-label={`Show hero highlight ${i + 1} of ${slides.length}`}
-                    aria-current={i === activeSlide ? 'true' : undefined}
+                    aria-label={`Go to slide ${i + 1}`}
                   />
                 ))}
               </div>
@@ -224,10 +224,10 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
             </div>
           </div>
 
-          {/* Floating Metric Badges */}
-          <div className="hidden lg:flex absolute -bottom-6 -left-6 px-4 py-2.5 rounded-2xl bg-[var(--theme-bg-elevated)]/95 border border-[var(--theme-border)] shadow-xl backdrop-blur-md items-center gap-3">
+          {/* Floating Metric Badges with Natural Physics Levitation */}
+          <div className="hidden lg:flex absolute -bottom-6 -left-6 px-4 py-2.5 rounded-2xl bg-[var(--theme-bg-elevated)]/95 border border-[var(--theme-border)] shadow-xl backdrop-blur-md items-center gap-3 animate-float hover:shadow-[0_0_25px_var(--theme-glow)] transition-shadow">
             <div 
-              className="w-8 h-8 rounded-xl flex items-center justify-center"
+              className="w-8 h-8 rounded-xl flex items-center justify-center shadow-inner"
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.05)',
                 color: 'var(--theme-accent)',
@@ -241,9 +241,9 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
             </div>
           </div>
 
-          <div className="hidden lg:flex absolute -top-6 -right-6 px-4 py-2.5 rounded-2xl bg-[var(--theme-bg-elevated)]/95 border border-[var(--theme-border)] shadow-xl backdrop-blur-md items-center gap-3">
+          <div className="hidden lg:flex absolute -top-6 -right-6 px-4 py-2.5 rounded-2xl bg-[var(--theme-bg-elevated)]/95 border border-[var(--theme-border)] shadow-xl backdrop-blur-md items-center gap-3 animate-float-delayed hover:shadow-[0_0_25px_var(--theme-glow)] transition-shadow">
             <div 
-              className="w-8 h-8 rounded-xl flex items-center justify-center"
+              className="w-8 h-8 rounded-xl flex items-center justify-center shadow-inner"
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.05)',
                 color: 'var(--theme-accent)',
@@ -257,22 +257,6 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
             </div>
           </div>
 
-        </div>
-
-        {/* Regional Trust Bar */}
-        <div className="mt-16 text-center">
-          <p className="text-xs uppercase tracking-widest text-[var(--theme-text-body)] opacity-60 mb-4 font-mono">
-            {t.trustedBy}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-12 opacity-70">
-            <span className="text-sm font-semibold tracking-wider text-[var(--theme-text-title)]">CAIRO HQ</span>
-            <span className="opacity-30">•</span>
-            <span className="text-sm font-semibold tracking-wider text-[var(--theme-text-title)]">RIYADH HUB</span>
-            <span className="opacity-30">•</span>
-            <span className="text-sm font-semibold tracking-wider text-[var(--theme-text-title)]">DUBAI DIFC</span>
-            <span className="opacity-30">•</span>
-            <span className="text-sm font-semibold tracking-wider text-[var(--theme-text-title)]">DOHA &amp; KUWAIT</span>
-          </div>
         </div>
 
       </div>
