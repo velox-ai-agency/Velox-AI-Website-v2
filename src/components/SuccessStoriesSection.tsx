@@ -29,7 +29,7 @@ export interface SuccessStoryItem {
   architectureTitle: { ar: string; en: string };
   timeToValue: { ar: string; en: string };
   metrics: Array<{
-    value: string;
+    value: string | { ar: string; en: string };
     label: { ar: string; en: string };
     highlight?: boolean;
   }>;
@@ -78,8 +78,8 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
       metrics: [
         { value: '+$380,000', label: { ar: 'وفر مالي سنوي في الهدر', en: 'Annual Waste Cost Saved' }, highlight: true },
         { value: '-42%', label: { ar: 'تقليص فترات التوقف غير المخطط', en: 'Unplanned Line Downtime' } },
-        { value: '540 ساعة', label: { ar: 'ساعات هندسية موفرة شهرياً', en: 'Engineering Hours/Mo Reclaimed' } },
-        { value: '34 يوماً', label: { ar: 'زمن الإطلاق الكامل (TTV)', en: 'Time-to-Value Delivery' } },
+        { value: { ar: '540 ساعة', en: '540 Hours' }, label: { ar: 'ساعات هندسية موفرة شهرياً', en: 'Engineering Hours/Mo Reclaimed' } },
+        { value: { ar: '34 يوماً', en: '34 Days' }, label: { ar: 'زمن الإطلاق الكامل (TTV)', en: 'Time-to-Value Delivery' } },
       ],
     },
     {
@@ -102,8 +102,8 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
       avatarBg: 'from-[#00d2ff]/20 to-[#1e3a8a]/40 border-cyan-400/40 text-cyan-200',
       avatarInitials: 'YM',
       metrics: [
-        { value: '620 ساعة', label: { ar: 'ساعات عمل موفرة شهرياً', en: 'Monthly Hours Reclaimed' }, highlight: true },
-        { value: '< 4 ثوانٍ', label: { ar: 'زمن استجابة وحل التذاكر', en: 'Instant Resolution Latency' } },
+        { value: { ar: '620 ساعة', en: '620 Hours' }, label: { ar: 'ساعات عمل موفرة شهرياً', en: 'Monthly Hours Reclaimed' }, highlight: true },
+        { value: { ar: '< 4 ثوانٍ', en: '< 4 Secs' }, label: { ar: 'زمن استجابة وحل التذاكر', en: 'Instant Resolution Latency' } },
         { value: '+34%', label: { ar: 'ارتفاع معدل تكرار الشراء', en: 'Repeat Order Retention Lift' } },
         { value: '88%', label: { ar: 'تقليص احتكاك المرتجعات', en: 'Return Friction Reduction' } },
       ],
@@ -130,7 +130,7 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
       metrics: [
         { value: '4.6x ROI', label: { ar: 'عائد الاستثمار خلال 4 أشهر', en: 'Measured ROI in 4 Months' }, highlight: true },
         { value: '100%', label: { ar: 'مطابقة ضريبية ومعايير ZATCA', en: 'Tax & Fiscal Compliance' } },
-        { value: '0.2 ثانية', label: { ar: 'زمن تدقيق القيود المحاسبية', en: 'Audit Verification Latency' } },
+        { value: { ar: '0.2 ثانية', en: '0.2 Secs' }, label: { ar: 'زمن تدقيق القيود المحاسبية', en: 'Audit Verification Latency' } },
         { value: '$210,000', label: { ar: 'وفر سنوي في تكاليف التدقيق', en: 'Annual Audit Expenses Saved' } },
       ],
     },
@@ -154,10 +154,10 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
       avatarBg: 'from-[#0284c7]/20 to-[#00d2ff]/30 border-cyan-400/40 text-cyan-200',
       avatarInitials: 'HB',
       metrics: [
-        { value: '< 3 دقائق', label: { ar: 'وقت صدور موافقة التأمين الطبي', en: 'Insurance Pre-Auth Latency' }, highlight: true },
+        { value: { ar: '< 3 دقائق', en: '< 3 Mins' }, label: { ar: 'وقت صدور موافقة التأمين الطبي', en: 'Insurance Pre-Auth Latency' }, highlight: true },
         { value: '99.4%', label: { ar: 'دقة المطابقة والترميز الطبي', en: 'First-Pass Approval Rate' } },
         { value: '-78%', label: { ar: 'تقليص زمن انتظار المرضى', en: 'Patient Wait-Time Drop' } },
-        { value: '410 ساعة', label: { ar: 'ساعات طاقم طبي موفرة شهرياً', en: 'Clinical Hours Saved/Mo' } },
+        { value: { ar: '410 ساعة', en: '410 Hours' }, label: { ar: 'ساعات طاقم طبي موفرة شهرياً', en: 'Clinical Hours Saved/Mo' } },
       ],
     },
     {
@@ -399,7 +399,7 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
                     <span>{t.verifiedResults}</span>
                   </span>
                   <span className="text-[10px] font-mono text-[#25D366] bg-[#25D366]/10 px-2 py-0.5 rounded border border-[#25D366]/20 font-semibold">
-                    100% Audited
+                    {isAr ? 'موثق 100%' : '100% Audited'}
                   </span>
                 </div>
 
@@ -417,7 +417,7 @@ export const SuccessStoriesSection: React.FC<SuccessStoriesSectionProps> = ({
                       <div className={`text-2xl sm:text-3xl font-black font-mono tracking-tight mb-1 ${
                         metric.highlight ? 'text-[#00d2ff]' : 'text-white'
                       }`}>
-                        {metric.value}
+                        {typeof metric.value === 'string' ? metric.value : metric.value[language]}
                       </div>
                       <div className="text-xs text-slate-300 leading-snug">
                         {metric.label[language]}

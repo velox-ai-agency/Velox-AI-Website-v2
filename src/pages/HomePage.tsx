@@ -162,7 +162,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </div>
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-slate-400">{isAr ? 'ساعات التوفير:' : 'Reclaimed:'}</span>
-                      <span className="font-bold text-[#00d2ff] font-mono">{item.metrics.hoursSavedMonthly}</span>
+                      <span className="font-bold text-[#00d2ff] font-mono">
+                        {isAr ? item.metrics.hoursSavedMonthly : item.metrics.hoursSavedMonthly.replace('ساعة/شهرياً', 'Hrs/Mo').replace('ساعة', 'Hours')}
+                      </span>
                     </div>
                   </div>
 

@@ -66,10 +66,13 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
 
             <div className="p-3 rounded-xl bg-white/[0.02] border border-[var(--theme-border)] space-y-1.5 text-[11px]">
-              <div className="flex items-center gap-2">
+              <button 
+                onClick={() => onNavigate('privacy')}
+                className="flex items-center gap-2 text-left rtl:text-right hover:text-[var(--theme-text-title)] transition-colors cursor-pointer w-full"
+              >
                 <ShieldCheck className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
                 <span>{isAr ? 'متوافق مع لوائح حماية البيانات وسيادة المعلومات والأمن السيبراني' : 'Enterprise Data Sovereignty & Cybersecurity Compliance'}</span>
-              </div>
+              </button>
             </div>
           </div>
 
@@ -82,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onNavigate('home')}
-                  className="hover:text-[var(--theme-text-title)] transition-colors"
+                  className="hover:text-[var(--theme-text-title)] transition-colors cursor-pointer"
                 >
                   {nav.home}
                 </button>
@@ -90,7 +93,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onNavigate('services')}
-                  className="hover:text-[var(--theme-text-title)] transition-colors"
+                  className="hover:text-[var(--theme-text-title)] transition-colors cursor-pointer"
                 >
                   {nav.services}
                 </button>
@@ -98,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onNavigate('usecases')}
-                  className="hover:text-[var(--theme-text-title)] transition-colors"
+                  className="hover:text-[var(--theme-text-title)] transition-colors cursor-pointer"
                 >
                   {nav.useCases}
                 </button>
@@ -106,7 +109,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onNavigate('blog')}
-                  className="hover:text-[var(--theme-text-title)] transition-colors"
+                  className="hover:text-[var(--theme-text-title)] transition-colors cursor-pointer"
                 >
                   {nav.blog}
                 </button>
@@ -114,7 +117,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onNavigate('about')}
-                  className="hover:text-[var(--theme-text-title)] transition-colors"
+                  className="hover:text-[var(--theme-text-title)] transition-colors cursor-pointer"
                 >
                   {nav.about}
                 </button>
@@ -122,9 +125,25 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onNavigate('contact')}
-                  className="hover:text-[var(--theme-text-title)] transition-colors"
+                  className="hover:text-[var(--theme-text-title)] transition-colors cursor-pointer"
                 >
                   {nav.contact}
+                </button>
+              </li>
+              <li className="pt-1 border-t border-[var(--theme-border)]/50">
+                <button
+                  onClick={() => onNavigate('privacy')}
+                  className="hover:text-[var(--theme-text-title)] text-[#00d2ff] opacity-90 hover:opacity-100 transition-colors cursor-pointer flex items-center gap-1.5"
+                >
+                  <span>{t.privacy}</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('terms')}
+                  className="hover:text-[var(--theme-text-title)] text-[#00d2ff] opacity-90 hover:opacity-100 transition-colors cursor-pointer flex items-center gap-1.5"
+                >
+                  <span>{t.terms}</span>
                 </button>
               </li>
             </ul>
@@ -268,15 +287,15 @@ export const Footer: React.FC<FooterProps> = ({
 
           <div className="flex items-center gap-6">
             <button
-              onClick={() => onNavigate('about')}
-              className="hover:text-[var(--theme-text-title)] transition-colors"
+              onClick={() => onNavigate('privacy')}
+              className="hover:text-[var(--theme-text-title)] transition-colors cursor-pointer"
             >
               {t.privacy}
             </button>
             <span>•</span>
             <button
-              onClick={() => onNavigate('about')}
-              className="hover:text-[var(--theme-text-title)] transition-colors"
+              onClick={() => onNavigate('terms')}
+              className="hover:text-[var(--theme-text-title)] transition-colors cursor-pointer"
             >
               {t.terms}
             </button>

@@ -144,12 +144,12 @@ export const BlogPage: React.FC<BlogPageProps> = ({
                 <div className="ml-auto rtl:mr-auto rtl:ml-0 flex items-center gap-3">
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5" />
-                    {activePost.publishedDate}
+                    {typeof activePost.publishedDate === 'string' ? activePost.publishedDate : activePost.publishedDate[language]}
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
-                    {activePost.readTime}
+                    {typeof activePost.readTime === 'string' ? activePost.readTime : activePost.readTime[language]}
                   </span>
                 </div>
               </div>
@@ -268,9 +268,9 @@ export const BlogPage: React.FC<BlogPageProps> = ({
                     {/* Post Content */}
                     <div className="p-6 sm:p-8 space-y-3">
                       <div className="flex items-center gap-3 text-xs text-slate-400">
-                        <span>{post.publishedDate}</span>
+                        <span>{typeof post.publishedDate === 'string' ? post.publishedDate : post.publishedDate[language]}</span>
                         <span>•</span>
-                        <span>{post.readTime}</span>
+                        <span>{typeof post.readTime === 'string' ? post.readTime : post.readTime[language]}</span>
                       </div>
 
                       <h3 className="text-xl font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">

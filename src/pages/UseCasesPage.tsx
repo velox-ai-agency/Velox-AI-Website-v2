@@ -24,6 +24,72 @@ interface UseCasesPageProps {
   onRequestAudit: (prefillData?: any) => void;
 }
 
+const formatHours = (val: string, lang: 'ar' | 'en') => {
+  if (lang === 'ar') return val;
+  return val.replace('ساعة/شهرياً', 'Hrs/Mo').replace('ساعة', 'Hours');
+};
+
+const formatLatency = (val: string, lang: 'ar' | 'en') => {
+  if (lang === 'ar') return val;
+  return val
+    .replace('ثانية لكل ملف كامل', 'sec / full file')
+    .replace('ثانية لكل فاتورة', 'sec / invoice')
+    .replace('ثانية لكل ملف شركة معمق', 'sec / dossier')
+    .replace('ثانية', 'sec')
+    .replace('ثوانٍ', 'sec');
+};
+
+const formatThroughput = (val: string, lang: 'ar' | 'en') => {
+  if (lang === 'ar') return val;
+  return val
+    .replace('استفسار/يوم', 'queries/day')
+    .replace('مطالبة/يوم', 'claims/day')
+    .replace('إشعار ومسار/يوم', 'alerts/day')
+    .replace('حركة صنف/يوم', 'movements/day')
+    .replace('فحص/يوم', 'screenings/day')
+    .replace('فاتورة/يوم', 'invoices/day')
+    .replace('محادثة نادرة/يوم', 'dialogues/day')
+    .replace('تحديث وحدة/يوم', 'unit updates/day')
+    .replace('رسالة/يوم', 'messages/day')
+    .replace('تقرير/يوم', 'reports/day');
+};
+
+const formatAutonomy = (val: string, lang: 'ar' | 'en') => {
+  if (lang === 'ar') return val;
+  return val
+    .replace('مستوى 4 (تحويل تلقائي للطبيب عند الحالات الحرجة)', 'Level 4 (Auto-escalation for critical cases)')
+    .replace('مستوى 4 (تحويل تلقائي لفريق الدعم عند الاعتراضات المعقدة)', 'Level 4 (Auto-escalation for complex objections)')
+    .replace('مستوى 4 (تدخل محاسبي فقط في القيود الغامضة)', 'Level 4 (Human CPA review on ambiguous ledgers)')
+    .replace('مستوى 4 (تحويل فوري لاستشاري المبيعات عند الجدية)', 'Level 4 (Direct handover to broker upon qualification)')
+    .replace('مستوى 5 (ذاتي بالكامل مع مطابقة كود الطبيب والتشخيص)', 'Level 5 (Fully autonomous ICD-10 cross-check)')
+    .replace('مستوى 5 (ذاتي بالكامل مع إصدار فوري لأوامر الاستلام والشحن)', 'Level 5 (Fully autonomous PO & ASN dispatch)')
+    .replace('مستوى 5 (ذاتي بالكامل مع تدقيق آلي ضد بوابات الفحص)', 'Level 5 (Fully autonomous screening against official APIs)')
+    .replace('مستوى 5 (ذاتي بالكامل مع إرسال ومطابقة لحظية للـ ERP)', 'Level 5 (Fully autonomous direct ERP sync)')
+    .replace('مستوى 5 (ذاتي بالكامل مع تحديث أسعار الصرف والمؤشرات لحظياً)', 'Level 5 (Fully autonomous real-time valuation sync)')
+    .replace('مستوى 5 (ذاتي بالكامل مع حجز مباشر على تقويم الفريق)', 'Level 5 (Fully autonomous calendar booking)');
+};
+
+const formatTTV = (val: string, lang: 'ar' | 'en') => {
+  if (lang === 'ar') return val;
+  return val.replace('يوماً', 'Days').replace('يوم', 'Days');
+};
+
+const formatCompliance = (val: string, lang: 'ar' | 'en') => {
+  if (lang === 'ar') return val;
+  return val
+    .replace('معايير حماية البيانات الطبية والسرية', 'Medical Data Privacy & Confidentiality')
+    .replace('معايير الرقابة الصحية المعتمدة', 'Certified Health Authority Standards')
+    .replace('لوائح النقل البري الدولية وهيئات الموانئ والمنافذ الجمركية', 'International Transit, Customs & Port Authority Standards')
+    .replace('معايير الهيئة العامة للمواصفات والجودة', 'Standardization & Quality Compliance')
+    .replace('معايير البنوك المركزية المعتمدة', 'Central Bank & Financial Regulatory Standards')
+    .replace('أنظمة الفاتورة الإلكترونية المعتمدة', 'Certified E-Invoicing Regimes')
+    .replace('معايير XML/UBL المشفرة', 'Encrypted XML/UBL Schemas')
+    .replace('لوائح التسويق والوساطة العقارية المعتمدة', 'Real Estate Regulatory Agency Guidelines')
+    .replace('معايير الوسطاء المعتمدين والتراخيص العقارية', 'Certified Broker Protocols & Property Licensing')
+    .replace('سياسات حماية سرية بيانات العميل', 'Client Data Privacy & Non-Disclosure Policies')
+    .replace('معايير مكافحة الرسائل المزعجة وحماية البيانات', 'Anti-Spam & Consumer Data Privacy Directives');
+};
+
 export const UseCasesPage: React.FC<UseCasesPageProps> = ({
   language,
   initialCaseId,
@@ -254,11 +320,11 @@ export const UseCasesPage: React.FC<UseCasesPageProps> = ({
                 <div className="grid grid-cols-3 gap-2 p-3 rounded-xl bg-white/[0.02] border border-cyan-500/15 text-[11px] mb-6">
                   <div>
                     <span className="block text-slate-400">{isAr ? 'زمن الاستجابة' : 'Latency'}</span>
-                    <span className="font-mono font-bold text-white">{item.vehicleSpecs.latency}</span>
+                    <span className="font-mono font-bold text-white">{formatLatency(item.vehicleSpecs.latency, language)}</span>
                   </div>
                   <div>
                     <span className="block text-slate-400">{isAr ? 'توفير شهري' : 'Reclaimed'}</span>
-                    <span className="font-bold text-[#25D366]">{item.metrics.hoursSavedMonthly}</span>
+                    <span className="font-bold text-[#25D366]">{formatHours(item.metrics.hoursSavedMonthly, language)}</span>
                   </div>
                   <div>
                     <span className="block text-slate-400">{isAr ? 'العائد' : 'Est. ROI'}</span>
@@ -375,19 +441,19 @@ export const UseCasesPage: React.FC<UseCasesPageProps> = ({
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="p-3.5 rounded-xl bg-white/[0.03] border border-cyan-500/15">
                     <span className="block text-[10px] uppercase text-slate-400">{isAr ? 'سرعة المعالجة' : 'Latency'}</span>
-                    <span className="text-sm font-mono font-bold text-white">{activeModalCase.vehicleSpecs.latency}</span>
+                    <span className="text-sm font-mono font-bold text-white">{formatLatency(activeModalCase.vehicleSpecs.latency, language)}</span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-white/[0.03] border border-cyan-500/15">
                     <span className="block text-[10px] uppercase text-slate-400">{isAr ? 'الطاقة الاستيعابية' : 'Throughput'}</span>
-                    <span className="text-sm font-mono font-bold text-white">{activeModalCase.vehicleSpecs.throughput}</span>
+                    <span className="text-sm font-mono font-bold text-white">{formatThroughput(activeModalCase.vehicleSpecs.throughput, language)}</span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-white/[0.03] border border-cyan-500/15">
                     <span className="block text-[10px] uppercase text-slate-400">{isAr ? 'مستوى الاستقلالية' : 'Autonomy Level'}</span>
-                    <span className="text-sm font-semibold text-cyan-200">{activeModalCase.vehicleSpecs.autonomyLevel}</span>
+                    <span className="text-sm font-semibold text-cyan-200">{formatAutonomy(activeModalCase.vehicleSpecs.autonomyLevel, language)}</span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-white/[0.03] border border-cyan-500/15">
                     <span className="block text-[10px] uppercase text-slate-400">{isAr ? 'زمن النشر' : 'TTV Delivery'}</span>
-                    <span className="text-sm font-bold text-[#25D366]">{activeModalCase.metrics.timeToValueDays}</span>
+                    <span className="text-sm font-bold text-[#25D366]">{formatTTV(activeModalCase.metrics.timeToValueDays, language)}</span>
                   </div>
                 </div>
               </div>
@@ -510,7 +576,9 @@ export const UseCasesPage: React.FC<UseCasesPageProps> = ({
               <div className="p-3 rounded-xl bg-cyan-500/5 border border-cyan-500/20 flex items-center gap-3 text-xs text-slate-300">
                 <ShieldCheck className="w-4 h-4 text-[#00d2ff] shrink-0" />
                 <span>
-                  {isAr ? `معايير الامتثال والربط: ${activeModalCase.vehicleSpecs.compliance}` : `Compliance Standards: ${activeModalCase.vehicleSpecs.compliance}`}
+                  {isAr 
+                    ? `معايير الامتثال والربط: ${activeModalCase.vehicleSpecs.compliance}` 
+                    : `Compliance Standards: ${formatCompliance(activeModalCase.vehicleSpecs.compliance, language)}`}
                 </span>
               </div>
 

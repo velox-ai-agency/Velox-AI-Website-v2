@@ -68,6 +68,8 @@ export const PAGE_TO_PATH: Record<string, string> = {
   blog: '/blog',
   about: '/about',
   contact: '/contact',
+  privacy: '/privacy',
+  terms: '/terms',
 };
 
 const PATH_TO_PAGE: Record<string, string> = {
@@ -77,6 +79,10 @@ const PATH_TO_PAGE: Record<string, string> = {
   '/blog': 'blog',
   '/about': 'about',
   '/contact': 'contact',
+  '/privacy': 'privacy',
+  '/privacy-policy': 'privacy',
+  '/terms': 'terms',
+  '/terms-of-service': 'terms',
 };
 
 function parseLegacyHash(): Record<string, string> | null {

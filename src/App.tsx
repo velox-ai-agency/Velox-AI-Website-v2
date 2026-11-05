@@ -23,6 +23,8 @@ const UseCasesPage = lazy(() => import('./pages/UseCasesPage').then((m) => ({ de
 const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
+const TermsOfServicePage = lazy(() => import('./pages/TermsOfServicePage').then((m) => ({ default: m.TermsOfServicePage })));
 
 // Deferred widgets — not needed for first paint.
 const WhatsAppFloatingButton = lazy(() =>
@@ -172,6 +174,22 @@ export default function App() {
             <ContactPage
               language={language}
               prefillData={auditPrefill}
+            />
+          )}
+
+          {activePage === 'privacy' && (
+            <PrivacyPolicyPage
+              language={language}
+              onNavigate={(page) => navigateTo(page)}
+              onRequestAudit={handleRequestAudit}
+            />
+          )}
+
+          {activePage === 'terms' && (
+            <TermsOfServicePage
+              language={language}
+              onNavigate={(page) => navigateTo(page)}
+              onRequestAudit={handleRequestAudit}
             />
           )}
         </Suspense>

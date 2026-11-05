@@ -4,8 +4,8 @@ export interface BlogPost {
   title: { ar: string; en: string };
   excerpt: { ar: string; en: string };
   category: { ar: string; en: string };
-  readTime: string;
-  publishedDate: string;
+  readTime: { ar: string; en: string };
+  publishedDate: { ar: string; en: string };
   author: {
     name: { ar: string; en: string };
     role: { ar: string; en: string };
@@ -35,8 +35,8 @@ export const blogPosts: BlogPost[] = [
       ar: 'الاستراتيجية والأمن',
       en: 'Strategy & Compliance',
     },
-    readTime: '6 دقائق',
-    publishedDate: '15 أكتوبر 2026',
+    readTime: { ar: '6 دقائق قراءة', en: '6 min read' },
+    publishedDate: { ar: '15 أكتوبر 2026', en: 'Oct 15, 2026' },
     author: {
       name: { ar: 'د. طارق المنشاوي', en: 'Dr. Tarek El-Minshawi' },
       role: { ar: 'كبير مهندسي النظم السيادية في فيلوكس', en: 'Head of Sovereign Systems at Velox AI' },
@@ -74,8 +74,8 @@ export const blogPosts: BlogPost[] = [
       ar: 'العقارات والنمو',
       en: 'Real Estate & Growth',
     },
-    readTime: '5 دقائق',
-    publishedDate: '10 أكتوبر 2026',
+    readTime: { ar: '5 دقائق قراءة', en: '5 min read' },
+    publishedDate: { ar: '10 أكتوبر 2026', en: 'Oct 10, 2026' },
     author: {
       name: { ar: 'كريم العساف', en: 'Kareem Al-Assaf' },
       role: { ar: 'شريك استراتيجيات النمو العقاري', en: 'Partner, Real Estate Growth Strategy' },
@@ -113,8 +113,8 @@ export const blogPosts: BlogPost[] = [
       ar: 'المالية والامتثال',
       en: 'FinTech & Tax Ops',
     },
-    readTime: '7 دقائق',
-    publishedDate: '02 أكتوبر 2026',
+    readTime: { ar: '7 دقائق قراءة', en: '7 min read' },
+    publishedDate: { ar: '02 أكتوبر 2026', en: 'Oct 2, 2026' },
     author: {
       name: { ar: 'م. أحمد الشربيني', en: 'Eng. Ahmed El-Sherbini' },
       role: { ar: 'مدير تكامل المنظومات المالية', en: 'Lead Financial Systems Architect' },
@@ -152,8 +152,8 @@ export const blogPosts: BlogPost[] = [
       ar: 'الهندسة والمنهجية',
       en: 'Engineering & Delivery',
     },
-    readTime: '5 دقائق',
-    publishedDate: '24 سبتمبر 2026',
+    readTime: { ar: '5 دقائق قراءة', en: '5 min read' },
+    publishedDate: { ar: '24 سبتمبر 2026', en: 'Sep 24, 2026' },
     author: {
       name: { ar: 'م. ياسمين فهمي', en: 'Eng. Yasmine Fahmy' },
       role: { ar: 'رئيسة هندسة العمليات وتجربة العميل', en: 'Head of Operations Engineering' },
